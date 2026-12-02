@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAFS ASCEND — Career &amp; Capability Hub | แพลตฟอร์มเส้นทางอาชีพ บาฟส์ กรุ๊ป</title>
+  <link rel="icon" type="image/png" href="BAFS_GROUP_logo.png">
+
+  <!-- Typography: IBM Plex Sans Thai & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#081B2C',
+              900: '#0E2840',
+              800: '#14354D',
+              700: '#1D4562',
+              100: '#E6EDF2',
+              50: '#F2F6F9'
+            },
+            pearl: {
+              50: '#FAFAF7',
+              100: '#F3F3EE',
+              200: '#E8E8DF',
+              300: '#D7D8CD'
+            },
+            champagne: {
+              100: '#EFE6D6',
+              400: '#C9AA76',
+              500: '#B29361',
+              600: '#9E7E4C'
+            },
+            ink: '#162A38',
+            muted: '#586875',
+            border: '#D7DCE0'
+          },
+          fontFamily: {
+            sans: ['IBM Plex Sans Thai', 'Plus Jakarta Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'IBM Plex Sans Thai', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- BAFS Master Data (Authentic Excel MKT Matrix) -->
+  <script src="bafs_master_data.js"></script>
+
+  <style>
+    :root {
+      --navy-950: #081B2C;
+      --navy-900: #0E2840;
+      --navy-800: #14354D;
+      --pearl-50: #FAFAF7;
+      --pearl-100: #F3F3EE;
+      --pearl-200: #E6E6DD;
+      --champagne-500: #B29361;
+      --champagne-600: #9E7E4C;
+      --ink: #162A38;
+      --muted: #586875;
+      --border: #D5DCE0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--pearl-100);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* Focus visibility for keyboard accessibility */
+    :is(button, a, input, select, [tabindex]):focus-visible {
+      outline: 2px solid var(--champagne-500);
+      outline-offset: 2px;
+    }
+
+    /* Full-Screen Static Hero Framing (Full-Bleed Continuous Background) */
+    .hero-full-scrim {
+      background:
+        radial-gradient(circle at 18% 52%, rgba(8, 27, 44, 0.72) 0%, rgba(8, 27, 44, 0.42) 40%, rgba(8, 27, 44, 0) 70%),
+        linear-gradient(96deg, rgba(8, 27, 44, 0.86) 0%, rgba(8, 27, 44, 0.64) 30%, rgba(8, 27, 44, 0.22) 52%, rgba(8, 27, 44, 0) 74%);
+    }
+
+    @media (max-width: 1023px) {
+      .hero-full-scrim {
+        background: linear-gradient(180deg, rgba(8, 27, 44, 0.86) 0%, rgba(8, 27, 44, 0.68) 54%, rgba(8, 27, 44, 0.34) 100%);
+      }
+    }
+
+    /* Architectural Depth System (Multi-layer elevation, no generic blur slop) */
+    .panel-arch {
+      background-color: #FFFFFF;
+      border: 1px solid #D3DBE0;
+      box-shadow:
+        0 1px 2px rgba(8, 27, 44, 0.05),
+        0 10px 24px -8px rgba(8, 27, 44, 0.09),
+        0 24px 48px -18px rgba(8, 27, 44, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .panel-arch-header {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F7F2 100%);
+      border-bottom: 1px solid #DCE2E6;
+    }
+
+    .well-recessed {
+      background-color: #F2F3EE;
+      box-shadow:
+        inset 0 2px 5px rgba(8, 27, 44, 0.06),
+        inset 0 0 0 1px rgba(8, 27, 44, 0.04);
+    }
+
+    .card-tactile {
+      transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 150ms ease,
+                  border-color 150ms ease,
+                  background-color 150ms ease;
+      box-shadow:
+        0 1px 2px rgba(8, 27, 44, 0.05),
+        0 2px 6px -1px rgba(8, 27, 44, 0.04);
+    }
+
+    .card-tactile:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 4px 10px -2px rgba(8, 27, 44, 0.09),
+        0 10px 20px -6px rgba(8, 27, 44, 0.07);
+    }
+
+    .card-tactile:active {
+      transform: translateY(0);
+    }
+
+    .card-tactile-active {
+      box-shadow:
+        0 2px 4px rgba(8, 27, 44, 0.14),
+        0 10px 22px -6px rgba(8, 27, 44, 0.22);
+    }
+
+    /* Segmented Track for Tiers */
+    .seg-track {
+      background-color: #EAEBE4;
+      border: 1px solid #D5D8CE;
+      box-shadow: inset 0 2px 4px rgba(8, 27, 44, 0.07);
+    }
+
+    .seg-btn-active {
+      background: linear-gradient(180deg, #102F4A 0%, #081B2C 100%);
+      color: #FFFFFF;
+      border-color: #081B2C;
+      box-shadow:
+        0 2px 4px rgba(8, 27, 44, 0.22),
+        0 6px 14px -4px rgba(8, 27, 44, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .seg-btn-idle {
+      background-color: rgba(255, 255, 255, 0.82);
+      color: #162A38;
+      border-color: transparent;
+      box-shadow: 0 1px 2px rgba(8, 27, 44, 0.05);
+    }
+
+    .seg-btn-idle:hover {
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(8, 27, 44, 0.08);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ECEEE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4CBD1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B29361;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+    #add-action-modal[style*="display: none"] {
+      pointer-events: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .card-tactile:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-pearl-100 text-ink antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================================= -->
+  <!-- 0. SINGLE-PAGE FULL-SCREEN HERO INTRO (CONTINUOUS BACKGROUND)             -->
+  <!-- ========================================================================= -->
+  <section id="hero-landing-view" class="bg-navy-950 min-h-screen w-full text-white flex flex-col justify-between relative overflow-hidden">
+
+    <!-- Full-Bleed Continuous Background Photo -->
+    <img src="Hero Pic Background.png" alt="เส้นทางแห่งความก้าวหน้า บาฟส์ กรุ๊ป" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+
+    <!-- Subtle Readability Scrim (Left Zone Only, Preserving Full Background Visibility) -->
+    <div class="hero-full-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Subtle Rising Golden Light Motes (Portal / Right Zone) -->
+    <canvas id="hero-atmosphere-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[5]" aria-hidden="true"></canvas>
+
+    <!-- Foreground Content (Aligned Left Editorial Column) -->
+    <div class="relative z-10 min-h-screen flex flex-col justify-between">
+      <!-- Top Brand Strip -->
+      <header class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16 pt-6 sm:pt-8 flex items-center">
+        <div class="flex items-center space-x-3.5">
+          <div class="bg-white px-3 py-1.5 rounded-xl shadow-md flex items-center justify-center flex-shrink-0">
+            <img src="BAFS_GROUP_logo.png" alt="BAFS Group" class="h-8 sm:h-9 w-auto object-contain" />
+          </div>
+          <div class="border-l border-white/25 pl-3.5">
+            <div class="font-display font-extrabold tracking-tight text-lg sm:text-xl text-white leading-none">BAFS ASCEND</div>
+            <div class="text-xs text-champagne-400 font-medium mt-1">Career &amp; Capability Hub</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Center Focal Block (Consistent Width & Axis Alignment) -->
+      <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16 py-8 my-auto">
+        <div class="w-full max-w-[480px] space-y-6">
+          <!-- Architectural Eyebrow -->
+          <div class="flex items-center space-x-3">
+            <span class="w-10 h-[2px] bg-champagne-500 flex-shrink-0"></span>
+            <span class="font-display text-[11px] sm:text-xs font-bold tracking-[0.22em] text-champagne-400 uppercase">
+              BAFS GROUP • BAFS ASCEND
+            </span>
+          </div>
+
+          <!-- 3-Tier Weight Crescendo Headline + Balanced 2-Line Subtitle -->
+          <div class="space-y-4">
+            <h1 class="space-y-1.5 drop-shadow-sm">
+              <span class="block font-light text-slate-100 tracking-normal leading-[1.28]" style="font-size: clamp(1.55rem, 2.2vw, 2.15rem);">
+                ออกแบบอนาคตของคุณ
+              </span>
+              <span class="block font-semibold text-white tracking-tight leading-[1.22]" style="font-size: clamp(1.9rem, 2.8vw, 2.65rem);">
+                เติบโตไร้ขีดจำกัดกับ
+              </span>
+              <span class="block font-display font-extrabold text-champagne-400 tracking-[0.04em] leading-[1.08] pt-0.5" style="font-size: clamp(2.4rem, 3.7vw, 3.45rem);">
+                BAFS GROUP
+              </span>
+            </h1>
+
+            <p class="text-sm sm:text-[15px] text-slate-100/95 leading-[1.78] font-normal drop-shadow-sm">
+              <span class="block">เห็นเส้นทาง <span class="whitespace-nowrap font-semibold text-white">14 สายงาน</span> รู้<span class="whitespace-nowrap font-semibold text-white">ทักษะมาตรฐาน</span></span>
+              <span class="block">พร้อมก้าวสู่บทบาทถัดไป<span class="whitespace-nowrap">อย่างมั่นใจ</span></span>
+            </p>
+          </div>
+
+          <!-- Harmonized Action Pair -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+            <button type="button" onclick="window.app.enterWorkspace()" class="group px-6 py-3.5 rounded-xl bg-champagne-500 hover:bg-champagne-400 text-navy-950 font-bold text-sm transition-colors duration-150 shadow-lg inline-flex items-center justify-center space-x-2.5 whitespace-nowrap">
+              <span>เริ่มต้นสำรวจเส้นทางอาชีพ</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"></i>
+            </button>
+
+            <button type="button" onclick="window.app.openLoginModal()" class="px-5 py-3.5 rounded-xl bg-navy-950/80 hover:bg-navy-900 border border-white/30 hover:border-champagne-400/70 text-white font-semibold text-sm transition-colors duration-150 inline-flex items-center justify-center space-x-2 whitespace-nowrap">
+              <i data-lucide="shield-check" class="w-4 h-4 text-champagne-400"></i>
+              <span>เข้าสู่ระบบพนักงาน</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Bottom Attribution -->
+      <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16 pb-6 text-xs text-slate-200/85">
+        <span>ฝ่ายพัฒนาทรัพยากรบุคคลและองค์กร (HROD) • บาฟส์ กรุ๊ป</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 1. APP SHELL (SHOWN AFTER CLICKING INTO WORKSPACE)                       -->
+  <!-- ========================================================================= -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-40 bg-navy-950 text-white border-b border-navy-800 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+
+        <!-- Brand Logo & Return to Hero -->
+        <button type="button" onclick="window.app.returnToHero()" class="flex items-center space-x-3 text-left group rounded-xl py-1 pr-2 transition hover:bg-white/5" title="กลับสู่หน้าแนะนำ BAFS ASCEND">
+          <div class="bg-white px-2.5 py-1 rounded-lg shadow-sm flex items-center justify-center flex-shrink-0">
+            <img src="BAFS_GROUP_logo.png" alt="BAFS Group" class="h-8 w-auto object-contain" />
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-display font-black tracking-tight text-lg text-white group-hover:text-champagne-400 transition">BAFS ASCEND</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-navy-800 text-champagne-400 font-semibold border border-navy-700">Career Hub</span>
+            </div>
+            <p class="text-[11px] text-slate-300 hidden sm:block">เห็นเส้นทาง รู้ทักษะ ก้าวสู่โอกาสใหม่</p>
+          </div>
+        </button>
+
+        <!-- Right Controls (Clean: No Demo Switcher, No Gear Clutter) -->
+        <div class="flex items-center space-x-2 flex-wrap justify-end">
+          <!-- Live Auth Status (Shown when logged in) -->
+          <div id="live-user-bar" class="hidden flex items-center space-x-2 flex-wrap justify-end">
+            <span id="live-user-pill" class="px-3 py-1.5 rounded-lg bg-navy-800 border border-navy-700 text-xs font-semibold text-white"></span>
+            <button onclick="window.app.openChangePinModal()" class="px-2.5 py-1.5 rounded-lg bg-navy-900 border border-navy-700 text-slate-200 hover:text-white text-xs font-medium transition" title="เปลี่ยนรหัส PIN">
+              เปลี่ยน PIN
+            </button>
+            <button onclick="window.app.logoutLive()" class="px-2.5 py-1.5 rounded-lg bg-red-900/70 border border-red-700/60 text-red-100 hover:bg-red-800 text-xs font-semibold transition">
+              ออกจากระบบ
+            </button>
+          </div>
+
+          <!-- Guest Controls (Shown when NOT logged in) -->
+          <div id="guest-auth-bar" class="flex items-center space-x-2">
+            <button onclick="window.app.returnToHero()" class="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-800 text-slate-200 hover:text-white hover:border-navy-700 text-xs font-medium transition">
+              <i data-lucide="home" class="w-3.5 h-3.5 text-champagne-400"></i>
+              <span>หน้าแนะนำ</span>
+            </button>
+
+            <button onclick="window.app.openLoginModal()" class="px-4 py-2 rounded-lg bg-champagne-500 text-navy-950 font-bold text-xs hover:bg-champagne-400 transition shadow-sm flex items-center space-x-1.5">
+              <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+              <span>เข้าสู่ระบบ</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- LIVE AUTHENTICATED WELCOME STRIP (ONLY SHOWN WHEN LOGGED IN) -->
+    <section id="live-welcome-strip" class="hidden bg-navy-900 text-white py-5 border-b border-navy-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center space-x-2 flex-wrap gap-y-1">
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold" id="logged-user-badge">
+              เข้าสู่ระบบแล้ว
+            </span>
+            <span class="text-xs text-slate-300" id="logged-user-role">ตำแหน่งปัจจุบัน: -</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-white flex items-center space-x-2">
+            <span>ยินดีต้อนรับ,</span>
+            <span class="text-champagne-400" id="logged-user-name">-</span>
+          </h1>
+          <p class="text-xs text-slate-200 max-w-2xl leading-relaxed" id="logged-user-summary">-</p>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <button onclick="window.app.onHeroCtaClick()" class="px-4 py-2.5 rounded-xl bg-champagne-500 text-navy-950 font-bold text-xs hover:bg-champagne-400 transition shadow-sm flex items-center space-x-1.5">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span id="hero-cta-label">ดูผล Gap ของฉัน</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN DASHBOARD                                                        -->
+    <!-- ===================================================================== -->
+    <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 space-y-8">
+
+      <!-- LIVE WORKSPACE NAVIGATION BAR (ALWAYS VISIBLE WHEN LOGGED IN) -->
+      <div id="live-workspace-nav" class="hidden flex flex-wrap items-center justify-between gap-3 panel-arch p-2 rounded-2xl">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs" id="live-nav-tabs">
+          <button onclick="window.app.setLiveTab('eval')" id="live-tab-eval" class="px-4 py-2 rounded-xl font-bold transition flex items-center space-x-1.5">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span>ประเมินทีม (Evaluator)</span>
+          </button>
+          <button onclick="window.app.setLiveTab('gap')" id="live-tab-gap" class="px-4 py-2 rounded-xl font-bold transition flex items-center space-x-1.5">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span>ผล Gap ของฉัน (My Gap)</span>
+          </button>
+          <button onclick="window.app.setLiveTab('explore')" id="live-tab-explore" class="px-4 py-2 rounded-xl font-bold transition flex items-center space-x-1.5">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>สำรวจสายงาน (Career Map)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MUST-CHANGE-PIN BANNER -->
+      <div id="must-change-pin-banner" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900 shadow-sm">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+          <span>คุณกำลังใช้รหัส PIN เริ่มต้น (123456) เพื่อความปลอดภัยแนะนำให้เปลี่ยนเป็นรหัส PIN ส่วนตัว</span>
+        </div>
+        <button onclick="window.app.openChangePinModal()" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-bold hover:bg-amber-700 transition">
+          เปลี่ยน PIN ตอนนี้
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- LIVE WORKSPACE A: EVALUATOR PORTAL                                  -->
+      <!-- =================================================================== -->
+      <section id="live-evaluator-workspace" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-navy-950 flex items-center space-x-2">
+              <i data-lucide="clipboard-check" class="w-5 h-5 text-champagne-600"></i>
+              <span>ระบบประเมินทักษะทีมในสังกัด (Evaluator Workspace)</span>
+            </h2>
+            <p class="text-xs text-muted">แสดงเฉพาะรายชื่อบุคลากรที่คุณเป็นผู้ประเมิน</p>
+          </div>
+          <span id="eval-team-count-pill" class="text-xs px-3 py-1 rounded-full bg-navy-100 text-navy-950 font-bold self-start sm:self-auto">
+            0 คนที่ต้องประเมิน
+          </span>
+        </div>
+
+        <div id="live-direct-reports-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div id="live-assess-panel" class="hidden panel-arch rounded-2xl overflow-hidden">
+          <div class="p-5 border-b border-border bg-pearl-50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center space-x-2 flex-wrap">
+                <h3 id="live-assess-name" class="text-base font-extrabold text-navy-950">-</h3>
+                <span id="live-assess-id" class="text-[11px] px-2 py-0.5 rounded-full bg-navy-950 text-champagne-400 font-bold">-</span>
+                <span id="live-assess-dept" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">-</span>
+              </div>
+              <p id="live-assess-roles" class="text-xs text-muted mt-1">-</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="live-assess-cycle" class="text-xs px-2.5 py-2 rounded-lg border border-border bg-white font-semibold text-navy-950">
+                <option value="2026-Q4">รอบประเมิน: 2026-Q4</option>
+                <option value="2027-Q1">รอบประเมิน: 2027-Q1</option>
+              </select>
+              <button onclick="window.app.saveLiveAssessment('DRAFT')" id="btn-save-draft" class="px-3.5 py-2 rounded-lg border border-navy-800 text-navy-950 bg-white hover:bg-pearl-100 text-xs font-bold transition card-tactile">
+                บันทึกร่าง (Draft)
+              </button>
+              <button onclick="window.app.saveLiveAssessment('SUBMITTED')" id="btn-submit-assess" class="px-4 py-2 rounded-lg bg-navy-950 text-white hover:bg-navy-900 text-xs font-bold transition shadow-sm flex items-center space-x-1.5 card-tactile">
+                <i data-lucide="send" class="w-3.5 h-3.5 text-champagne-400"></i>
+                <span>ส่งผลประเมิน</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 border-b border-border bg-white space-y-3">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11px]">
+              <div class="p-2.5 rounded-xl bg-pearl-50 border border-border"><strong class="text-navy-950">1 = Awareness</strong><div class="text-muted">เข้าใจหลักการ / ทำตามแนวทาง</div></div>
+              <div class="p-2.5 rounded-xl bg-pearl-50 border border-border"><strong class="text-navy-950">2 = Practitioner</strong><div class="text-muted">ทำได้เองตามมาตรฐาน</div></div>
+              <div class="p-2.5 rounded-xl bg-pearl-50 border border-border"><strong class="text-navy-950">3 = Advanced</strong><div class="text-muted">วิเคราะห์ แก้ปัญหา ให้คำแนะนำ</div></div>
+              <div class="p-2.5 rounded-xl bg-pearl-50 border border-border"><strong class="text-navy-950">4 = Expert</strong><div class="text-muted">ออกแบบ พัฒนา ถ่ายทอด</div></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center space-x-2">
+                <select id="live-skill-filter" onchange="window.app.renderLiveAssessTable()" class="text-xs px-3 py-1.5 rounded-lg border border-border bg-pearl-50 font-medium">
+                  <option value="ALL">แสดงทุกทักษะ</option>
+                  <option value="UNASSESSED">เฉพาะทักษะที่ยังไม่ประเมิน</option>
+                  <option value="CORE">เฉพาะ Core Priority (Expected &gt;= 2)</option>
+                </select>
+                <input type="text" id="live-skill-search" oninput="window.app.renderLiveAssessTable()" placeholder="ค้นหาชื่อทักษะ..." class="text-xs px-3 py-1.5 rounded-lg border border-border bg-white w-48 sm:w-64">
+              </div>
+              <div id="live-assess-progress-text" class="text-xs font-bold text-navy-950"></div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-[640px]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 z-10 bg-navy-950 text-white">
+                <tr>
+                  <th class="p-3 w-20">ID</th>
+                  <th class="p-3 w-56">Category / Domain</th>
+                  <th class="p-3">Atomic Skill</th>
+                  <th class="p-3 w-20 text-center">Expected</th>
+                  <th class="p-3 w-44 text-center">คะแนนจริง (1-4)</th>
+                  <th class="p-3 w-24 text-center">Gap</th>
+                  <th class="p-3 w-56">Comment / IDP Note</th>
+                </tr>
+              </thead>
+              <tbody id="live-assess-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- LIVE WORKSPACE B: ASSESSEE MY GAP VIEW                              -->
+      <!-- =================================================================== -->
+      <section id="live-mygap-workspace" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-navy-950 flex items-center space-x-2">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-champagne-600"></i>
+              <span>ผลวิเคราะห์ Competency Gap และความพร้อมของฉัน (My Gap)</span>
+            </h2>
+            <p class="text-xs text-muted">สรุปผลการประเมินทักษะเทียบกับบทบาทปัจจุบันและระดับถัดไป</p>
+          </div>
+        </div>
+
+        <div id="live-mygap-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <div class="panel-arch rounded-2xl overflow-hidden">
+          <div class="p-4 panel-arch-header flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-navy-950">สรุปคะแนนเฉลี่ยรายหมวด (Skill Category Summary)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-pearl-100 text-navy-950">
+                <tr>
+                  <th class="p-3">Skill Category</th>
+                  <th class="p-3 text-center">Skills</th>
+                  <th class="p-3 text-center">Avg Expected</th>
+                  <th class="p-3 text-center">Avg Actual</th>
+                  <th class="p-3 text-center">Avg Next Tier</th>
+                  <th class="p-3 text-center">Gap Count</th>
+                </tr>
+              </thead>
+              <tbody id="live-mygap-cat-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-arch rounded-2xl overflow-hidden">
+          <div class="p-4 panel-arch-header flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-navy-950">รายละเอียด Skill Gap รายทักษะ</h3>
+            <select id="live-mygap-filter" onchange="window.app.renderLiveMyGapSkills()" class="text-xs px-3 py-1.5 rounded-lg border border-border bg-white font-medium">
+              <option value="GAPS_FIRST">เรียง Critical Gap ก่อน</option>
+              <option value="GAPS_ONLY">แสดงเฉพาะทักษะที่มี Gap (&gt; 0)</option>
+              <option value="NEXT_GAP">เฉพาะทักษะที่ยังไม่ถึง Next Tier</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto max-h-[540px]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-navy-950 text-white">
+                <tr>
+                  <th class="p-3 w-20">ID</th>
+                  <th class="p-3 w-52">Category / Domain</th>
+                  <th class="p-3">Atomic Skill</th>
+                  <th class="p-3 w-20 text-center">Expected</th>
+                  <th class="p-3 w-20 text-center">Actual</th>
+                  <th class="p-3 w-28 text-center">Current Gap</th>
+                  <th class="p-3 w-28 text-center">Next Tier</th>
+                  <th class="p-3 w-52">Evaluator Note</th>
+                </tr>
+              </thead>
+              <tbody id="live-mygap-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- EXPLORE WORKSPACE (3-BOX ARCHITECTURAL DEPTH)                       -->
+      <!-- =================================================================== -->
+      <section id="explore-workspace" class="space-y-6">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-2 border-b border-pearl-300">
+          <div>
+            <div class="flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-champagne-600 mb-1">
+              <span>BAFS Career Architecture</span>
+              <span class="text-pearl-300">•</span>
+              <span>3-Step Explorer</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-navy-950 tracking-tight flex items-center space-x-2">
+              <i data-lucide="layout-grid" class="w-5 h-5 text-champagne-600"></i>
+              <span>โครงสร้างเส้นทางอาชีพและสมรรถนะ</span>
+            </h2>
+            <p class="text-xs text-muted mt-0.5">เลือกสายงาน กลุ่มงานย่อย และระดับตำแหน่ง เพื่อดูทักษะมาตรฐานที่คาดหวัง</p>
+          </div>
+
+          <!-- Compact Flow Breadcrumb Indicator -->
+          <div class="hidden md:flex items-center space-x-2 text-[11px] font-semibold text-muted bg-white px-3.5 py-2 rounded-xl border border-border shadow-sm">
+            <span class="inline-flex items-center space-x-1 text-navy-950"><span class="w-4 h-4 rounded bg-navy-950 text-white text-[10px] inline-flex items-center justify-center font-bold">1</span><span>สายงาน</span></span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span class="inline-flex items-center space-x-1 text-navy-950"><span class="w-4 h-4 rounded bg-navy-800 text-white text-[10px] inline-flex items-center justify-center font-bold">2</span><span>กลุ่มงานและระดับ</span></span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span class="inline-flex items-center space-x-1 text-navy-950"><span class="w-4 h-4 rounded bg-champagne-500 text-navy-950 text-[10px] inline-flex items-center justify-center font-bold">3</span><span>ทักษะมาตรฐาน</span></span>
+          </div>
+        </div>
+
+        <!-- 3 ARCHITECTURAL PANELS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- ================================================================= -->
+          <!-- BOX 1: 14 JOB FAMILIES (COL-SPAN-3)                               -->
+          <!-- ================================================================= -->
+          <div class="lg:col-span-3 panel-arch rounded-2xl overflow-hidden flex flex-col lg:h-[690px] border-t-4 border-t-navy-950">
+            <div class="p-4 panel-arch-header space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center space-x-2">
+                  <span class="w-6 h-6 rounded-lg bg-navy-950 text-champagne-400 font-display text-xs font-extrabold flex items-center justify-center shadow-sm">01</span>
+                  <div>
+                    <h3 class="text-xs font-extrabold text-navy-950 uppercase tracking-wider leading-tight">Job Families</h3>
+                    <p class="text-[11px] text-muted">สายงานหลักองค์กร</p>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-navy-950 text-white px-2.5 py-0.5 rounded-full font-bold shadow-sm">
+                  14 สายงาน
+                </span>
+              </div>
+
+              <!-- Search Filter -->
+              <div class="relative">
+                <input
+                  type="text"
+                  id="family-search"
+                  oninput="window.app.filterFamilies()"
+                  placeholder="ค้นหาสายงาน..."
+                  aria-label="ค้นหาสายงาน"
+                  class="w-full text-xs pl-8 pr-3 py-2 bg-white border border-border rounded-xl shadow-sm focus:outline-none focus:border-champagne-500 transition"
+                />
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+              </div>
+            </div>
+
+            <!-- Recessed List Well -->
+            <div class="p-2.5 overflow-y-auto flex-1 well-recessed space-y-1.5 max-h-[420px] lg:max-h-none" id="box-family-list">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- ================================================================= -->
+          <!-- BOX 2: SUB-FAMILY & TIERS (COL-SPAN-4)                            -->
+          <!-- ================================================================= -->
+          <div class="lg:col-span-4 panel-arch rounded-2xl overflow-hidden flex flex-col lg:h-[690px] border-t-4 border-t-navy-800">
+            <div class="p-4 panel-arch-header">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center space-x-2">
+                  <span class="w-6 h-6 rounded-lg bg-navy-800 text-white font-display text-xs font-extrabold flex items-center justify-center shadow-sm">02</span>
+                  <div>
+                    <h3 class="text-xs font-extrabold text-navy-950 uppercase tracking-wider leading-tight">Sub-Family &amp; Tier</h3>
+                    <p class="text-[11px] text-muted">กลุ่มงานย่อยและระดับตำแหน่ง</p>
+                  </div>
+                </div>
+                <span class="text-[10px] px-2.5 py-1 rounded-lg bg-pearl-100 border border-border text-navy-950 font-bold truncate max-w-[150px]" id="box-selected-family-label">
+                  Marketing / PR / Com
+                </span>
+              </div>
+            </div>
+
+            <!-- Sub-Families Container -->
+            <div class="p-4 overflow-y-auto flex-1 space-y-5 bg-white" id="box-subfamily-container">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- ================================================================= -->
+          <!-- BOX 3: EXPECTED SKILLS (COL-SPAN-5)                               -->
+          <!-- ================================================================= -->
+          <div class="lg:col-span-5 panel-arch rounded-2xl overflow-hidden flex flex-col lg:h-[690px] border-t-4 border-t-champagne-500">
+            <div class="p-4 panel-arch-header flex items-center justify-between gap-3">
+              <div class="flex items-center space-x-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-lg bg-champagne-500 text-navy-950 font-display text-xs font-extrabold flex items-center justify-center shadow-sm flex-shrink-0">03</span>
+                <div class="min-w-0">
+                  <h3 class="text-xs font-extrabold text-navy-950 uppercase tracking-wider leading-tight" id="box3-title">
+                    Expected Skills (ทักษะที่คาดหวัง)
+                  </h3>
+                  <p class="text-[11px] text-muted mt-0.5 truncate" id="box3-role-context">
+                    ตำแหน่งเป้าหมาย
+                  </p>
+                </div>
+              </div>
+              <span class="text-[10px] px-2.5 py-1 rounded-full bg-navy-950 text-champagne-400 font-bold flex-shrink-0 shadow-sm" id="box3-stats-badge">
+                67 ทักษะ
+              </span>
+            </div>
+
+            <!-- Skills List Scrollable in Recessed Well -->
+            <div class="p-3.5 overflow-y-auto flex-1 space-y-3.5 well-recessed max-h-[600px] lg:max-h-none" id="box-skills-list">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- BOTTOM SECTION: DEVELOPMENT PLAN (IDP) - POST-LOGIN ONLY            -->
+        <!-- =================================================================== -->
+        <section id="section-development-plan" class="hidden panel-arch rounded-2xl p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="px-2.5 py-0.5 rounded bg-navy-950 text-champagne-400 font-bold text-xs">IDP</span>
+                <h3 class="text-base font-bold text-navy-950">แผนพัฒนารายบุคคล (Individual Development Plan)</h3>
+              </div>
+              <p class="text-xs text-muted mt-0.5">
+                กิจกรรมการพัฒนาเพื่อปิดช่องว่างทักษะ (Skill Gap) และเตรียมความพร้อมสู่เป้าหมาย
+              </p>
+            </div>
+
+            <button onclick="window.app.openAddActionModal()" class="px-3.5 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900 transition shadow-sm flex items-center space-x-1.5 self-start sm:self-auto card-tactile">
+              <i data-lucide="plus" class="w-4 h-4 text-champagne-400"></i>
+              <span>เพิ่มกิจกรรมการพัฒนา</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="development-actions-grid"></div>
+        </section>
+      </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER (CLEAN CORPORATE ATTRIBUTION)                                  -->
+    <!-- ===================================================================== -->
+    <footer class="bg-navy-950 text-slate-300 text-xs py-5 border-t border-navy-800 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center space-x-2">
+          <span class="font-bold text-white">BAFS ASCEND</span>
+          <span class="text-slate-500">•</span>
+          <span>ฝ่ายพัฒนาทรัพยากรบุคคลและองค์กร (HROD) บาฟส์ กรุ๊ป</span>
+        </div>
+        <button type="button" onclick="window.app.returnToHero()" class="text-[11px] text-champagne-400 hover:text-champagne-100 underline transition">
+          กลับสู่หน้าแนะนำ BAFS ASCEND
+        </button>
+      </div>
+    </footer>
+
+  </div><!-- end #app-shell -->
+
+  <!-- ========================================================================= -->
+  <!-- MODALS                                                                    -->
+  <!-- ========================================================================= -->
+  <!-- MODAL: ADD DEVELOPMENT ACTION -->
+  <div id="add-action-modal" style="display: none;" class="fixed inset-0 z-50 bg-navy-950/65 flex items-center justify-center p-4">
+    <div class="panel-arch rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-border pb-3">
+        <h4 class="font-bold text-navy-950 text-sm flex items-center space-x-2">
+          <i data-lucide="calendar-plus" class="w-4 h-4 text-champagne-600"></i>
+          <span>บันทึกแผนพัฒนารายบุคคล (IDP)</span>
+        </h4>
+        <button onclick="window.app.closeAddActionModal()" class="text-slate-400 hover:text-navy-950 transition" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ทักษะเป้าหมายที่ต้องการพัฒนา:</label>
+          <input type="text" id="modal-skill-name" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 focus:bg-white text-xs">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ชื่อกิจกรรมการพัฒนา:</label>
+          <input type="text" id="modal-action-title" placeholder="เช่น เข้าร่วมสัมมนา, เป็นพี่เลี้ยงฝึกงาน, ศึกษาดูงาน" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 focus:bg-white text-xs">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">รูปแบบการพัฒนา:</label>
+            <select id="modal-action-type" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 focus:bg-white text-xs">
+              <option value="Practice (ฝึกปฏิบัติงานจริง)">Practice (70%)</option>
+              <option value="Coaching (คำปรึกษาจากพี่เลี้ยง)">Coaching (20%)</option>
+              <option value="Training (อบรม/สัมมนา)">Training (10%)</option>
+              <option value="Mentoring (ถ่ายทอดประสบการณ์)">Mentoring</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">กำหนดเสร็จ:</label>
+            <input type="date" id="modal-action-date" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 focus:bg-white text-xs">
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-border flex items-center justify-end space-x-2">
+        <button onclick="window.app.closeAddActionModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pearl-100">
+          ยกเลิก
+        </button>
+        <button onclick="window.app.saveNewAction()" class="px-4 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900 transition">
+          บันทึกกิจกรรม
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LIVE LOGIN -->
+  <div id="login-modal" style="display: none;" class="fixed inset-0 z-50 bg-navy-950/75 flex items-center justify-center p-4">
+    <div class="panel-arch rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-border pb-3">
+        <h4 class="font-bold text-navy-950 text-sm flex items-center space-x-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-champagne-600"></i>
+          <span>เข้าสู่ระบบ BAFS ASCEND</span>
+        </h4>
+        <button onclick="window.app.closeModal('login-modal')" class="text-slate-400 hover:text-navy-950 transition" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-muted leading-relaxed">
+        ผู้ประเมินจะเห็นเฉพาะรายชื่อทีมในสังกัดที่ต้องประเมิน และพนักงานจะเห็นผล Competency Gap ของตนเอง
+      </p>
+
+      <div id="login-api-warning" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 space-y-1">
+        <div class="font-bold">ยังไม่ได้ตั้งค่าการเชื่อมต่อระบบหลังบ้าน</div>
+        <div>สำหรับผู้ดูแลระบบ กรุณากด "ตั้งค่า URL หลังบ้าน" ด้านล่างเพื่อระบุปลายทางที่ Deploy จาก Google Sheet</div>
+      </div>
+
+      <div id="login-error" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Email หรือ รหัสพนักงาน (Employee ID):</label>
+          <input type="text" id="login-identifier" placeholder="เช่น pich.p@bafs.co.th หรือ MKT-001" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 focus:bg-white text-xs">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">รหัส PIN:</label>
+          <input type="password" id="login-pin" placeholder="••••••" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 focus:bg-white text-xs" onkeydown="if(event.key==='Enter') window.app.submitLogin()">
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-border flex items-center justify-between gap-2">
+        <button onclick="window.app.openApiConfigModal()" class="text-[11px] font-semibold text-muted underline hover:text-navy-950">
+          ตั้งค่า URL หลังบ้าน
+        </button>
+        <div class="flex items-center space-x-2">
+          <button onclick="window.app.closeModal('login-modal')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pearl-100">
+            ยกเลิก
+          </button>
+          <button id="login-submit-btn" onclick="window.app.submitLogin()" class="px-4 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900 transition">
+            เข้าสู่ระบบ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHANGE PIN -->
+  <div id="change-pin-modal" style="display: none;" class="fixed inset-0 z-50 bg-navy-950/75 flex items-center justify-center p-4">
+    <div class="panel-arch rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-border pb-3">
+        <h4 class="font-bold text-navy-950 text-sm">เปลี่ยนรหัส PIN ส่วนตัว</h4>
+        <button onclick="window.app.closeModal('change-pin-modal')" class="text-slate-400 hover:text-navy-950 transition" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="pin-error" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">รหัส PIN เดิม:</label>
+          <input type="password" id="pin-old" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 text-xs">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">รหัส PIN ใหม่ (อย่างน้อย 4 ตัว):</label>
+          <input type="password" id="pin-new" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 text-xs">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">ยืนยัน PIN ใหม่:</label>
+          <input type="password" id="pin-confirm" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 text-xs">
+        </div>
+      </div>
+      <div class="pt-3 border-t border-border flex justify-end space-x-2">
+        <button onclick="window.app.closeModal('change-pin-modal')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pearl-100">ยกเลิก</button>
+        <button id="pin-submit-btn" onclick="window.app.submitChangePin()" class="px-4 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900">บันทึก PIN ใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: APPS SCRIPT URL CONFIG (ADMIN) -->
+  <div id="api-config-modal" style="display: none;" class="fixed inset-0 z-50 bg-navy-950/75 flex items-center justify-center p-4">
+    <div class="panel-arch rounded-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-border pb-3">
+        <h4 class="font-bold text-navy-950 text-sm">ตั้งค่าเชื่อมต่อ Google Apps Script Web App</h4>
+        <button onclick="window.app.closeModal('api-config-modal')" class="text-slate-400 hover:text-navy-950 transition" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-muted leading-relaxed">
+        วางลิงก์ Web App URL (ลงท้ายด้วย <code>/exec</code>) ที่ได้จากการ Deploy <code>apps_script/Code.gs</code> ใน Google Sheet Master เพื่อให้หน้าเว็บอ่าน Roster และบันทึกคะแนนประเมิน
+      </p>
+      <div class="text-xs">
+        <label class="block font-semibold text-slate-700 mb-1">Apps Script Web App URL:</label>
+        <input type="url" id="api-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 rounded-xl border border-border bg-pearl-50 focus:bg-white text-xs font-mono">
+      </div>
+      <div class="pt-3 border-t border-border flex justify-end space-x-2">
+        <button onclick="window.app.closeModal('api-config-modal')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-pearl-100">ปิด</button>
+        <button onclick="window.app.saveApiUrl()" class="px-4 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900">บันทึก &amp; ทดสอบเชื่อมต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-navy-950 text-white text-xs font-bold shadow-lg border border-champagne-500/40"></div>
+
+  <!-- ========================================================================= -->
+  <!-- APPLICATION CONTROLLER SCRIPT                                             -->
+  <!-- ========================================================================= -->
+  <script>
+    const DEFAULT_APPS_SCRIPT_API_URL = '';
+
+    function safeCreateIcons() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        try {
+          lucide.createIcons();
+        } catch (e) {
+          console.warn("Lucide render warning:", e);
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderLevelMeter(level) {
+      if (level === null || level === undefined) {
+        return `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-pearl-100 text-slate-400 border border-border/60">-</span>`;
+      }
+      const num = Number(level);
+      const bars = [1, 2, 3, 4].map(step => {
+        const filled = step <= num;
+        return `<span class="inline-block w-2 h-2.5 rounded-[2px] ${filled ? 'bg-navy-950' : 'bg-pearl-200'}"></span>`;
+      }).join('');
+      return `
+        <div class="inline-flex items-center space-x-1.5 px-2 py-1 rounded-lg bg-champagne-100/70 border border-champagne-500/35 flex-shrink-0" title="ระดับที่คาดหวัง: Level ${num}">
+          <span class="inline-flex items-center space-x-0.5">${bars}</span>
+          <span class="text-[10px] font-extrabold text-navy-950">Lv.${num}</span>
+        </div>
+      `;
+    }
+
+    const app = window.app = {
+      get data() {
+        return window.BAFS_ASCEND;
+      },
+
+      state: {
+        hasEnteredWorkspace: false,
+        currentPersonaKey: 'guest',
+        selectedFamilyId: 'JF-06',
+        selectedSubFamilyId: 'corp-communications',
+        selectedTier: 'foreman',
+        activeCategoryFilter: 'all',
+        apiUrl: localStorage.getItem('BAFS_API_URL') || DEFAULT_APPS_SCRIPT_API_URL,
+        liveToken: sessionStorage.getItem('BAFS_LIVE_TOKEN') || '',
+        liveUser: null,
+        directReports: [],
+        myGap: null,
+        mustChangePin: false,
+        liveTab: 'eval',
+        selectedAssesseeId: null,
+        currentAssessDetail: null,
+        draftScores: {}
+      },
+
+      init: function() {
+        if (this.data && this.data.adapter) {
+          this.data.adapter.switchUser('guest');
+        }
+        this.renderViewMode();
+        this.renderAll();
+        this.initHeroMotes();
+        if (this.state.liveToken && this.state.apiUrl) {
+          this.restoreLiveSession();
+        }
+        safeCreateIcons();
+      },
+
+      isReducedMotion: function() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      },
+
+      initHeroMotes: function() {
+        if (this._heroMotesBound || this.isReducedMotion()) return;
+        const hero = document.getElementById('hero-landing-view');
+        const canvas = document.getElementById('hero-atmosphere-canvas');
+        if (!hero || !canvas) return;
+
+        this._heroMotesBound = true;
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, dpr = 1;
+        const isMobile = window.innerWidth < 768;
+        const moteCount = isMobile ? 20 : 40;
+        const motes = [];
+
+        const spawnMote = (randomY) => {
+          const minX = (w || window.innerWidth) >= 1024 ? 0.42 : 0.08;
+          const maxX = (w || window.innerWidth) >= 1024 ? 0.96 : 0.92;
+          return {
+            x: minX + Math.random() * (maxX - minX),
+            y: randomY ? Math.random() : 1.04 + Math.random() * 0.14,
+            r: 1.1 + Math.random() * 2.4,
+            vy: 0.00020 + Math.random() * 0.00044,
+            vx: (Math.random() - 0.5) * 0.00012,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.24 + Math.random() * 0.54,
+            warm: Math.random() > 0.25
+          };
+        };
+
+        const resizeCanvas = () => {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = hero.clientWidth || window.innerWidth;
+          h = hero.clientHeight || window.innerHeight;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resizeCanvas();
+        for (let i = 0; i < moteCount; i++) motes.push(spawnMote(true));
+        window.addEventListener('resize', resizeCanvas);
+
+        const drawMotes = (now) => {
+          if (!hero.classList.contains('hidden')) {
+            ctx.clearRect(0, 0, w, h);
+            const minX = w >= 1024 ? 0.40 : 0.02;
+
+            ctx.save();
+            ctx.globalCompositeOperation = 'screen';
+            for (let i = 0; i < motes.length; i++) {
+              const m = motes[i];
+              m.y -= m.vy;
+              m.x += m.vx + Math.sin(now * 0.00075 + m.phase) * 0.00010;
+
+              if (m.y < -0.06 || m.x < minX || m.x > 0.98) {
+                motes[i] = spawnMote(false);
+                continue;
+              }
+
+              const mx = m.x * w;
+              const my = m.y * h;
+              const twinkle = 0.55 + 0.45 * Math.sin(now * 0.002 + m.phase);
+              const a = m.alpha * twinkle;
+              const glowR = m.r * 3.4;
+
+              const mg = ctx.createRadialGradient(mx, my, 0, mx, my, glowR);
+              if (m.warm) {
+                mg.addColorStop(0, `rgba(255, 240, 200, ${a})`);
+                mg.addColorStop(0.45, `rgba(218, 182, 118, ${a * 0.45})`);
+                mg.addColorStop(1, 'rgba(218, 182, 118, 0)');
+              } else {
+                mg.addColorStop(0, `rgba(255, 255, 255, ${a * 0.85})`);
+                mg.addColorStop(0.5, `rgba(235, 224, 198, ${a * 0.25})`);
+                mg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+              }
+
+              ctx.fillStyle = mg;
+              ctx.beginPath();
+              ctx.arc(mx, my, glowR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          requestAnimationFrame(drawMotes);
+        };
+        requestAnimationFrame(drawMotes);
+      },
+
+      renderViewMode: function() {
+        const heroView = document.getElementById('hero-landing-view');
+        const appShell = document.getElementById('app-shell');
+        if (!heroView || !appShell) return;
+
+        if (this.state.hasEnteredWorkspace || this.state.liveUser) {
+          heroView.classList.add('hidden');
+          appShell.classList.remove('hidden');
+        } else {
+          heroView.classList.remove('hidden');
+          appShell.classList.add('hidden');
+        }
+      },
+
+      enterWorkspace: function() {
+        this.state.hasEnteredWorkspace = true;
+        this.renderViewMode();
+        this.renderAll();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        safeCreateIcons();
+      },
+
+      returnToHero: function() {
+        this.state.hasEnteredWorkspace = false;
+        this.renderViewMode();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        safeCreateIcons();
+      },
+
+      setTier: function(tier) {
+        this.state.selectedTier = tier;
+        this.renderTierButtons();
+        this.renderSkillsBox();
+      },
+
+      renderAll: function() {
+        this.renderFamilies();
+        this.renderSubFamilies();
+        this.renderTierButtons();
+        this.renderSkillsBox();
+        this.renderDevelopmentPlanSection();
+        safeCreateIcons();
+      },
+
+      // BOX 1: 14 FAMILIES
+      renderFamilies: function() {
+        const container = document.getElementById('box-family-list');
+        if (!container || !this.data) return;
+        const input = document.getElementById('family-search');
+        const query = (input ? input.value : '').toLowerCase().trim();
+        const families = (this.data.JOB_FAMILIES || []).filter(f =>
+          !query ||
+          f.nameTh.toLowerCase().includes(query) ||
+          f.nameEn.toLowerCase().includes(query) ||
+          f.no.toString() === query
+        );
+        const currentId = this.state.selectedFamilyId;
+
+        if (!families.length) {
+          container.innerHTML = `<div class="p-6 text-center text-xs text-muted">ไม่พบสายงานที่ค้นหา</div>`;
+          return;
+        }
+
+        container.innerHTML = families.map(f => {
+          const isSelected = f.id === currentId;
+          const isPublished = f.status === 'published';
+
+          const itemClass = isSelected
+            ? "bg-navy-950 text-white font-bold border border-navy-950 border-l-4 border-l-champagne-500 card-tactile-active"
+            : "bg-white hover:bg-pearl-50 text-navy-950 border border-border/80 card-tactile";
+
+          const badgeClass = isSelected
+            ? (isPublished ? "bg-champagne-500 text-navy-950 font-extrabold" : "bg-navy-800 text-slate-300 font-medium")
+            : (isPublished ? "bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold" : "bg-pearl-100 text-slate-500 font-medium");
+
+          const badgeText = isPublished ? "พร้อมใช้งาน" : "เตรียมข้อมูล";
+
+          return `
+            <button type="button" onclick="window.app.onSelectFamily('${f.id}')" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs ${itemClass}">
+              <div class="truncate pr-1 flex items-center space-x-2 min-w-0">
+                <span class="font-mono text-[11px] font-bold flex-shrink-0 ${isSelected ? 'text-champagne-400' : 'text-slate-400'}">${String(f.no).padStart(2, '0')}</span>
+                <span class="truncate">${escapeHtml(f.nameTh)}</span>
+              </div>
+              <span class="text-[9px] px-2 py-0.5 rounded-md flex-shrink-0 ${badgeClass}">
+                ${badgeText}
+              </span>
+            </button>
+          `;
+        }).join('');
+      },
+
+      filterFamilies: function() {
+        this.renderFamilies();
+      },
+
+      onSelectFamily: function(familyId) {
+        this.state.selectedFamilyId = familyId;
+        this.renderFamilies();
+        this.renderSubFamilies();
+        this.renderTierButtons();
+        this.renderSkillsBox();
+        safeCreateIcons();
+      },
+
+      // BOX 2: SUB-FAMILY & TIERS
+      renderSubFamilies: function() {
+        const container = document.getElementById('box-subfamily-container');
+        const label = document.getElementById('box-selected-family-label');
+        if (!container || !this.data) return;
+
+        const fam = this.data.JOB_FAMILIES.find(f => f.id === this.state.selectedFamilyId);
+
+        if (!fam) {
+          container.innerHTML = `<div class="p-6 text-center text-xs text-muted">โปรดเลือกสายงาน</div>`;
+          return;
+        }
+
+        if (label) label.textContent = fam.nameTh;
+
+        if (fam.status !== 'published' || !fam.subFamilies) {
+          container.innerHTML = `
+            <div class="p-8 rounded-2xl well-recessed text-center space-y-2.5">
+              <div class="w-11 h-11 rounded-xl bg-white border border-border shadow-sm flex items-center justify-center mx-auto">
+                <i data-lucide="clock" class="w-5 h-5 text-champagne-600"></i>
+              </div>
+              <div class="text-xs font-bold text-navy-950">กลุ่มงานย่อยอยู่ระหว่างจัดเตรียม</div>
+              <p class="text-[11px] text-muted leading-relaxed">
+                สายงานนี้อยู่ในโครงสร้างมาตรฐาน 14 Job Families ของ BAFS GROUP โดยเกณฑ์ทักษะย่อยอยู่ระหว่างการจัดทำ
+              </p>
+            </div>
+          `;
+          safeCreateIcons();
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-extrabold text-navy-950 uppercase tracking-wider">กลุ่มงานย่อย (Sub-Family)</label>
+              <span class="text-[10px] text-muted font-medium">${fam.subFamilies.length} กลุ่มงาน</span>
+            </div>
+            <div class="p-2 rounded-2xl well-recessed space-y-2" id="box-subfamily-list">
+              ${fam.subFamilies.map((sf, idx) => {
+                const isSelected = sf.id === this.state.selectedSubFamilyId;
+                return `
+                  <button type="button" onclick="window.app.onSelectSubFamily('${sf.id}')" class="w-full text-left p-3 rounded-xl border flex items-center justify-between gap-2 text-xs ${isSelected ? 'bg-white border-navy-950 border-l-4 border-l-champagne-500 text-navy-950 font-bold card-tactile-active' : 'bg-white/85 hover:bg-white border-border/80 text-navy-950 card-tactile'}">
+                    <div class="min-w-0">
+                      <div class="truncate">${escapeHtml(sf.nameTh)}</div>
+                      <div class="text-[10px] font-normal text-muted truncate mt-0.5">${escapeHtml(sf.nameEn)}</div>
+                    </div>
+                    <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${isSelected ? 'bg-navy-950 text-champagne-400' : 'bg-pearl-100 text-slate-400'}">
+                      <i data-lucide="${isSelected ? 'check' : 'chevron-right'}" class="w-3 h-3"></i>
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div id="box-tiers-section" class="pt-3 border-t border-border space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-extrabold text-navy-950 uppercase tracking-wider">ระดับตำแหน่ง (Tier)</label>
+              <span class="text-[10px] text-muted">เลือกเพื่อดูเกณฑ์ทักษะ</span>
+            </div>
+            <div class="seg-track p-1.5 rounded-2xl grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="window.app.setTier('operator')" id="tier-btn-operator" class="p-2.5 rounded-xl text-xs font-bold border transition text-center">
+                Operator
+                <span class="block text-[10px] font-normal">ปฏิบัติการ</span>
+              </button>
+              <button type="button" onclick="window.app.setTier('foreman')" id="tier-btn-foreman" class="p-2.5 rounded-xl text-xs font-bold border transition text-center">
+                Foreman
+                <span class="block text-[10px] font-normal">หัวหน้างาน</span>
+              </button>
+              <button type="button" onclick="window.app.setTier('manager')" id="tier-btn-manager" class="p-2.5 rounded-xl text-xs font-bold border transition text-center">
+                Manager
+                <span class="block text-[10px] font-normal">ผู้จัดการ</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        this.renderTierButtons();
+        safeCreateIcons();
+      },
+
+      onSelectSubFamily: function(subFamilyId) {
+        this.state.selectedSubFamilyId = subFamilyId;
+        this.renderSubFamilies();
+        this.renderSkillsBox();
+      },
+
+      renderTierButtons: function() {
+        const tier = this.state.selectedTier;
+        ['operator', 'foreman', 'manager'].forEach(t => {
+          const btn = document.getElementById(`tier-btn-${t}`);
+          if (!btn) return;
+          const sub = btn.querySelector('span');
+          if (t === tier) {
+            btn.className = "p-2.5 rounded-xl text-xs font-bold border transition text-center seg-btn-active";
+            if (sub) sub.className = "block text-[10px] font-normal text-champagne-400 mt-0.5";
+          } else {
+            btn.className = "p-2.5 rounded-xl text-xs font-semibold border transition text-center seg-btn-idle";
+            if (sub) sub.className = "block text-[10px] font-normal text-muted mt-0.5";
+          }
+        });
+      },
+
+      // BOX 3: HIERARCHICAL EXPECTED SKILLS & STANDARDS
+      renderSkillsBox: function() {
+        const container = document.getElementById('box-skills-list');
+        const box3Title = document.getElementById('box3-title');
+        const box3Context = document.getElementById('box3-role-context');
+        const statsBadge = document.getElementById('box3-stats-badge');
+        if (!container || !this.data) return;
+
+        const user = this.data.adapter ? this.data.adapter.getCurrentUser() : null;
+        const fam = this.data.JOB_FAMILIES.find(f => f.id === this.state.selectedFamilyId);
+
+        if (!fam || fam.status !== 'published') {
+          if (box3Title) box3Title.textContent = "Expected Skills (ทักษะที่คาดหวัง)";
+          if (box3Context) box3Context.textContent = "อยู่ระหว่างจัดเตรียมข้อมูล";
+          if (statsBadge) statsBadge.textContent = "0 ทักษะ";
+
+          container.innerHTML = `
+            <div class="p-10 rounded-2xl bg-white border border-border shadow-sm text-center text-xs text-muted space-y-2.5">
+              <div class="w-11 h-11 rounded-xl bg-pearl-100 border border-border flex items-center justify-center mx-auto">
+                <i data-lucide="layers" class="w-5 h-5 text-slate-400"></i>
+              </div>
+              <div class="font-bold text-navy-950">กลุ่มงานย่อยอยู่ระหว่างจัดเตรียม</div>
+              <p class="text-[11px] leading-relaxed">เกณฑ์สมรรถนะและความคาดหวังของสายงานนี้จะถูกเพิ่มเข้ามาเมื่อได้รับการอนุมัติ</p>
+            </div>
+          `;
+          safeCreateIcons();
+          return;
+        }
+
+        const subFam = (fam.subFamilies || []).find(s => s.id === this.state.selectedSubFamilyId) || (fam.subFamilies ? fam.subFamilies[0] : null);
+        const tierLabelMap = { operator: 'Operator (ปฏิบัติการ)', foreman: 'Foreman (หัวหน้างาน)', manager: 'Manager (ผู้จัดการ)' };
+        const tierDisplay = tierLabelMap[this.state.selectedTier] || 'Manager';
+        if (box3Context && subFam) {
+          box3Context.textContent = `${subFam.nameTh} — ${tierDisplay}`;
+        }
+
+        if (box3Title) {
+          box3Title.textContent = user ? "Expected Skills + Gap" : "Expected Skills (ทักษะที่คาดหวัง)";
+        }
+
+        const allSkills = this.data.MKT_SKILLS_DATA || [];
+        const categories = [...new Set(allSkills.map(s => s.category))];
+
+        let totalApplicableSkills = 0;
+        let totalMeets = 0;
+        let totalGaps = 0;
+
+        container.innerHTML = categories.map((cat, catIdx) => {
+          const catSkills = allSkills.filter(s => s.category === cat);
+          const domains = [...new Set(catSkills.map(s => s.domain))];
+
+          return `
+            <div class="rounded-2xl border border-border bg-white overflow-hidden card-tactile">
+
+              <!-- Category Header (No Emoji) -->
+              <div class="px-3.5 py-3 panel-arch-header flex items-center justify-between gap-2">
+                <div class="flex items-center space-x-2 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded-md bg-navy-950 text-champagne-400 font-display text-[10px] font-extrabold flex-shrink-0">
+                    ${String(catIdx + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-xs font-bold text-navy-950 leading-snug">
+                    ${escapeHtml(cat)}
+                  </span>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pearl-100 border border-border text-navy-950 flex-shrink-0">
+                  ${catSkills.length} ทักษะ
+                </span>
+              </div>
+
+              <!-- Domains & Atomic Skills -->
+              <div class="divide-y divide-border/70">
+                ${domains.map(dom => {
+                  const domSkills = catSkills.filter(s => s.domain === dom);
+
+                  return `
+                    <div class="p-3.5 space-y-2.5">
+                      <div class="text-[11px] font-bold text-navy-800 flex items-center space-x-1.5">
+                        <span class="w-1.5 h-4 rounded-full bg-champagne-500 flex-shrink-0"></span>
+                        <span>${escapeHtml(dom)}</span>
+                      </div>
+
+                      <div class="space-y-1.5 pl-2.5">
+                        ${domSkills.map(s => {
+                          const expLevel = this.data.getExpectedLevel(s, this.state.selectedSubFamilyId, this.state.selectedTier);
+                          let gapHtml = '';
+
+                          if (expLevel !== null) {
+                            totalApplicableSkills++;
+                            if (user) {
+                              const userScore = user.assessment && user.assessment.scores ? user.assessment.scores[s.id] : null;
+                              if (userScore !== null && userScore !== undefined && userScore !== "") {
+                                if (Number(userScore) >= expLevel) {
+                                  totalMeets++;
+                                } else {
+                                  totalGaps++;
+                                }
+                              }
+
+                              const res = this.data.calculateGap(expLevel, userScore);
+                              gapHtml = `
+                                <div class="pt-1.5 mt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                                  <div class="flex items-center space-x-1.5">
+                                    <span class="text-slate-500">ระดับของคุณ:</span>
+                                    <select onchange="window.app.onUpdateUserScore('${s.id}', this.value)" class="p-0.5 rounded bg-white border border-border font-bold text-navy-950 text-[11px]">
+                                      <option value="" ${userScore === null || userScore === undefined ? 'selected' : ''}>-</option>
+                                      <option value="1" ${userScore === 1 ? 'selected' : ''}>Level 1</option>
+                                      <option value="2" ${userScore === 2 ? 'selected' : ''}>Level 2</option>
+                                      <option value="3" ${userScore === 3 ? 'selected' : ''}>Level 3</option>
+                                      <option value="4" ${userScore === 4 ? 'selected' : ''}>Level 4</option>
+                                    </select>
+                                  </div>
+                                  <div class="flex items-center space-x-1.5">
+                                    <span class="px-2 py-0.5 rounded text-[10px] ${res.colorClass}">
+                                      ${res.label}
+                                    </span>
+                                    ${res.gap > 0 ? `
+                                      <button onclick="window.app.quickAddAction('${escapeHtml(s.name)}')" class="px-1.5 py-0.5 rounded bg-navy-950 text-white text-[10px] font-semibold hover:bg-navy-900 shadow-sm">
+                                        + แผน
+                                      </button>
+                                    ` : ''}
+                                  </div>
+                                </div>
+                              `;
+                            }
+                          }
+
+                          return `
+                            <div class="px-3 py-2.5 rounded-xl border border-border/80 bg-pearl-50/80 hover:bg-white hover:border-champagne-500/60 card-tactile text-xs space-y-1">
+                              <div class="flex items-center justify-between gap-2.5">
+                                <span class="font-medium text-navy-950 leading-snug">${escapeHtml(s.name)}</span>
+                                ${renderLevelMeter(expLevel)}
+                              </div>
+                              ${gapHtml}
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (statsBadge) {
+          if (user) {
+            const pct = totalApplicableSkills > 0 ? Math.round((totalMeets / totalApplicableSkills) * 100) : 0;
+            statsBadge.innerHTML = `<span class="text-emerald-700 font-bold">ตรงเกณฑ์ ${totalMeets}</span> / <span class="text-amber-700 font-bold">Gap ${totalGaps}</span> (${pct}%)`;
+            statsBadge.className = "text-[10px] px-2.5 py-1 rounded-full bg-white border border-border shadow-sm font-semibold";
+          } else {
+            statsBadge.textContent = `${totalApplicableSkills} ทักษะที่กำหนดเกณฑ์`;
+            statsBadge.className = "text-[10px] px-2.5 py-1 rounded-full bg-navy-950 text-champagne-400 font-bold flex-shrink-0 shadow-sm";
+          }
+        }
+        safeCreateIcons();
+      },
+
+      onUpdateUserScore: function(skillId, val) {
+        if (!this.data || !this.data.adapter) return;
+        this.data.adapter.updateUserSkill(skillId, val);
+        this.renderSkillsBox();
+        this.renderDevelopmentPlanSection();
+      },
+
+      // DEVELOPMENT PLAN SECTION
+      renderDevelopmentPlanSection: function() {
+        if (!this.data || !this.data.adapter) return;
+        const user = this.data.adapter.getCurrentUser();
+        const section = document.getElementById('section-development-plan');
+        const grid = document.getElementById('development-actions-grid');
+        if (!section || !grid) return;
+
+        if (!user) {
+          section.classList.add('hidden');
+          return;
+        }
+
+        section.classList.remove('hidden');
+        const actions = user.developmentActions || [];
+
+        if (actions.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-2 p-8 text-center text-xs text-muted border border-dashed border-border rounded-xl">
+              ยังไม่มีกิจกรรมการพัฒนาที่บันทึกไว้ กดปุ่ม "+ เพิ่มกิจกรรมการพัฒนา" ด้านบนเพื่อเริ่มวางแผน
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = actions.map(act => `
+          <div class="p-4 rounded-xl border border-border bg-white card-tactile flex flex-col justify-between space-y-2 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-pearl-100 text-slate-700">
+                  ${escapeHtml(act.type)}
+                </span>
+                <span class="text-[11px] text-muted">กำหนดเสร็จ: ${escapeHtml(act.dueDate || 'ไม่ได้ระบุ')}</span>
+              </div>
+              <h4 class="font-bold text-navy-950 text-sm leading-snug">${escapeHtml(act.title)}</h4>
+              <div class="text-[11px] text-muted">ทักษะเป้าหมาย: <strong class="text-navy-950">${escapeHtml(act.skillName)}</strong></div>
+            </div>
+
+            <div class="pt-2 border-t border-border flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-600">สถานะ: <span class="font-bold text-navy-950">${escapeHtml(act.status)}</span></span>
+              <button onclick="window.app.removeAction('${escapeHtml(act.id)}')" class="text-slate-400 hover:text-red-600 transition" title="ลบกิจกรรม">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+        safeCreateIcons();
+      },
+
+      // Modals
+      openAddActionModal: function(defaultSkillName = '') {
+        const skillInput = document.getElementById('modal-skill-name');
+        const titleInput = document.getElementById('modal-action-title');
+        const dateInput = document.getElementById('modal-action-date');
+        const modal = document.getElementById('add-action-modal');
+
+        if (skillInput) skillInput.value = defaultSkillName;
+        if (titleInput) titleInput.value = '';
+        if (dateInput) dateInput.value = '';
+        if (modal) modal.style.display = 'flex';
+        safeCreateIcons();
+      },
+
+      quickAddAction: function(skillName) {
+        this.openAddActionModal(skillName);
+      },
+
+      closeAddActionModal: function() {
+        const modal = document.getElementById('add-action-modal');
+        if (modal) modal.style.display = 'none';
+      },
+
+      saveNewAction: function() {
+        const skillName = (document.getElementById('modal-skill-name').value || '').trim();
+        const title = (document.getElementById('modal-action-title').value || '').trim();
+        if (!title) {
+          alert("โปรดระบุชื่อกิจกรรมการพัฒนา");
+          return;
+        }
+
+        const type = document.getElementById('modal-action-type').value;
+        const dueDate = document.getElementById('modal-action-date').value;
+
+        if (this.data && this.data.adapter) {
+          this.data.adapter.addAction({
+            skillName: skillName,
+            title: title,
+            type: type,
+            dueDate: dueDate,
+            status: "กำลังดำเนินการ"
+          });
+        }
+
+        this.closeAddActionModal();
+        this.renderDevelopmentPlanSection();
+        safeCreateIcons();
+      },
+
+      removeAction: function(id) {
+        if (confirm("ต้องการลบกิจกรรมการพัฒนานี้ใช่หรือไม่?")) {
+          if (this.data && this.data.adapter) {
+            this.data.adapter.removeAction(id);
+          }
+          this.renderDevelopmentPlanSection();
+          safeCreateIcons();
+        }
+      },
+
+      // =====================================================================
+      // LIVE API & PORTAL CONTROLLERS
+      // =====================================================================
+      showToast: function(msg) {
+        const el = document.getElementById('toast-banner');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.add('hidden'), 4000);
+      },
+
+      closeModal: function(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      },
+
+      openLoginModal: function() {
+        document.getElementById('login-error').classList.add('hidden');
+        const warn = document.getElementById('login-api-warning');
+        if (warn) warn.classList.toggle('hidden', !!this.state.apiUrl);
+        document.getElementById('login-modal').style.display = 'flex';
+        safeCreateIcons();
+      },
+
+      openApiConfigModal: function() {
+        document.getElementById('api-url-input').value = this.state.apiUrl || '';
+        document.getElementById('api-config-modal').style.display = 'flex';
+        safeCreateIcons();
+      },
+
+      openChangePinModal: function() {
+        document.getElementById('pin-error').classList.add('hidden');
+        document.getElementById('pin-old').value = '';
+        document.getElementById('pin-new').value = '';
+        document.getElementById('pin-confirm').value = '';
+        document.getElementById('change-pin-modal').style.display = 'flex';
+        safeCreateIcons();
+      },
+
+      callApi: async function(payload) {
+        if (!this.state.apiUrl) {
+          throw new Error('ยังไม่ได้ตั้งค่า Apps Script Web App URL');
+        }
+        const res = await fetch(this.state.apiUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          throw new Error(data.error || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์');
+        }
+        return data;
+      },
+
+      saveApiUrl: async function() {
+        const url = (document.getElementById('api-url-input').value || '').trim();
+        if (!url || !url.startsWith('https://')) {
+          alert('กรุณากรอก URL ที่ขึ้นต้นด้วย https://');
+          return;
+        }
+        this.state.apiUrl = url;
+        localStorage.setItem('BAFS_API_URL', url);
+        try {
+          await this.callApi({ action: 'ping' });
+          this.closeModal('api-config-modal');
+          const warn = document.getElementById('login-api-warning');
+          if (warn) warn.classList.add('hidden');
+          this.showToast('เชื่อมต่อระบบหลังบ้านสำเร็จ');
+        } catch (err) {
+          alert('บันทึก URL แล้ว แต่ทดสอบเชื่อมต่อไม่สำเร็จ: ' + err.message);
+        }
+      },
+
+      submitLogin: async function() {
+        const identifier = (document.getElementById('login-identifier').value || '').trim();
+        const pin = (document.getElementById('login-pin').value || '').trim();
+        const errBox = document.getElementById('login-error');
+        const btn = document.getElementById('login-submit-btn');
+
+        errBox.classList.add('hidden');
+        if (!this.state.apiUrl) {
+          errBox.textContent = 'กรุณากด "ตั้งค่า URL หลังบ้าน" เพื่อระบุปลายทางก่อนเข้าสู่ระบบ';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!identifier || !pin) {
+          errBox.textContent = 'กรุณากรอก Email หรือรหัสพนักงาน และรหัส PIN';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'กำลังตรวจสอบ...';
+        try {
+          const data = await this.callApi({ action: 'login', identifier, pin });
+          this.applyLiveSession(data);
+          this.closeModal('login-modal');
+          this.showToast(`ยินดีต้อนรับ ${data.user.fullName}`);
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'เข้าสู่ระบบ';
+        }
+      },
+
+      restoreLiveSession: async function() {
+        try {
+          const data = await this.callApi({ action: 'getSession', token: this.state.liveToken });
+          this.applyLiveSession(data);
+        } catch (e) {
+          this.logoutLive(true);
+        }
+      },
+
+      applyLiveSession: function(data) {
+        this.state.hasEnteredWorkspace = true;
+        this.state.liveToken = data.token;
+        this.state.liveUser = data.user;
+        this.state.directReports = data.directReports || [];
+        this.state.myGap = data.myGap || null;
+        this.state.mustChangePin = !!data.mustChangePin;
+        sessionStorage.setItem('BAFS_LIVE_TOKEN', data.token);
+
+        const hasReports = this.state.directReports.length > 0;
+        this.state.liveTab = hasReports ? 'eval' : 'gap';
+        this.renderViewMode();
+        this.renderLiveShell();
+      },
+
+      logoutLive: function(silent) {
+        const token = this.state.liveToken;
+        if (token && this.state.apiUrl) {
+          this.callApi({ action: 'logout', token }).catch(() => {});
+        }
+        this.state.liveToken = '';
+        this.state.liveUser = null;
+        this.state.directReports = [];
+        this.state.myGap = null;
+        this.state.selectedAssesseeId = null;
+        this.state.currentAssessDetail = null;
+        sessionStorage.removeItem('BAFS_LIVE_TOKEN');
+        this.renderLiveShell();
+        if (!silent) this.showToast('ออกจากระบบแล้ว');
+      },
+
+      setLiveTab: function(tab) {
+        this.state.liveTab = tab;
+        this.renderLiveShell();
+      },
+
+      onHeroCtaClick: function() {
+        if (this.state.liveUser) {
+          this.setLiveTab('gap');
+        } else {
+          const idp = document.getElementById('section-development-plan');
+          if (idp) idp.scrollIntoView({ behavior: 'smooth' });
+        }
+      },
+
+      renderLiveShell: function() {
+        const user = this.state.liveUser;
+        const liveBar = document.getElementById('live-user-bar');
+        const liveNav = document.getElementById('live-workspace-nav');
+        const guestBar = document.getElementById('guest-auth-bar');
+        const pinBanner = document.getElementById('must-change-pin-banner');
+        const welcomeStrip = document.getElementById('live-welcome-strip');
+        const evalSec = document.getElementById('live-evaluator-workspace');
+        const gapSec = document.getElementById('live-mygap-workspace');
+        const exploreSec = document.getElementById('explore-workspace');
+        const heroCta = document.getElementById('hero-cta-label');
+
+        this.renderViewMode();
+
+        if (!user) {
+          liveBar.classList.add('hidden');
+          if (liveNav) liveNav.classList.add('hidden');
+          if (welcomeStrip) welcomeStrip.classList.add('hidden');
+          guestBar.classList.remove('hidden');
+          pinBanner.classList.add('hidden');
+          evalSec.classList.add('hidden');
+          gapSec.classList.add('hidden');
+          exploreSec.classList.remove('hidden');
+          if (heroCta) heroCta.textContent = 'ดูแผนพัฒนา (IDP)';
+          this.renderAll();
+          return;
+        }
+
+        liveBar.classList.remove('hidden');
+        if (liveNav) liveNav.classList.remove('hidden');
+        if (welcomeStrip) welcomeStrip.classList.remove('hidden');
+        guestBar.classList.add('hidden');
+        pinBanner.classList.toggle('hidden', !this.state.mustChangePin);
+        document.getElementById('live-user-pill').textContent = `${user.fullName} (${user.employeeId})`;
+        if (heroCta) heroCta.textContent = 'ดูผล Gap ของฉัน';
+
+        const hasReports = this.state.directReports.length > 0;
+        const evalBtn = document.getElementById('live-tab-eval');
+        const gapBtn = document.getElementById('live-tab-gap');
+        const expBtn = document.getElementById('live-tab-explore');
+
+        [
+          { id: 'eval', el: evalBtn },
+          { id: 'gap', el: gapBtn },
+          { id: 'explore', el: expBtn }
+        ].forEach(t => {
+          t.el.className = (t.id === this.state.liveTab)
+            ? 'px-4 py-2 rounded-xl font-bold transition flex items-center space-x-1.5 bg-navy-950 text-white shadow-sm'
+            : 'px-4 py-2 rounded-xl font-semibold transition flex items-center space-x-1.5 text-muted hover:bg-pearl-100 hover:text-navy-950';
+        });
+        evalBtn.classList.toggle('hidden', !hasReports);
+
+        evalSec.classList.toggle('hidden', this.state.liveTab !== 'eval');
+        gapSec.classList.toggle('hidden', this.state.liveTab !== 'gap');
+        exploreSec.classList.toggle('hidden', this.state.liveTab !== 'explore');
+
+        document.getElementById('logged-user-name').textContent = user.fullName;
+        document.getElementById('logged-user-role').textContent = `ตำแหน่ง: ${user.currentRole} (${user.departmentSheet})`;
+        document.getElementById('logged-user-badge').textContent = hasReports ? `ผู้ประเมิน (${this.state.directReports.length} คนในสังกัด)` : 'ผู้ถูกประเมิน';
+        document.getElementById('logged-user-summary').textContent = hasReports
+          ? `คุณเห็นรายชื่อเฉพาะทีมในสังกัด (${this.state.directReports.length} คน) เพื่อประเมินและบันทึกผลเข้าสู่ระบบ`
+          : `ตรวจสอบผล Competency Gap และระดับความพร้อมสู่ตำแหน่ง ${user.nextTierRole || '-'} ของคุณ`;
+
+        if (this.state.liveTab === 'eval') this.renderDirectReports();
+        if (this.state.liveTab === 'gap') this.renderLiveMyGap();
+        safeCreateIcons();
+      },
+
+      renderDirectReports: function() {
+        const list = this.state.directReports || [];
+        document.getElementById('eval-team-count-pill').textContent = `${list.length} คนที่ต้องประเมิน`;
+        const grid = document.getElementById('live-direct-reports-grid');
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full p-8 text-center panel-arch rounded-2xl text-xs text-muted">ไม่พบรายชื่อผู้ใต้บังคับบัญชาที่ต้องประเมิน</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const isSel = p.employeeId === this.state.selectedAssesseeId;
+          const pct = Math.round((p.progressPct || 0) * 100);
+          const fit = Math.round((p.currentFitPct || 0) * 100);
+          return `
+            <button onclick="window.app.selectLiveAssessee('${escapeHtml(p.employeeId)}')" class="text-left p-4 rounded-2xl border transition ${isSel ? 'border-2 border-navy-950 bg-amber-50/40 card-tactile-active' : 'border-border bg-white hover:border-champagne-500 card-tactile'}">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-bold text-sm text-navy-950">${escapeHtml(p.fullName)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-navy-950 text-champagne-400 font-bold">${escapeHtml(p.employeeId)}</span>
+              </div>
+              <div class="text-[11px] text-muted mb-3">${escapeHtml(p.currentRole)}</div>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <span class="px-2 py-0.5 rounded-full ${pct === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">ประเมินแล้ว ${pct}%</span>
+                <span class="px-2 py-0.5 rounded-full bg-pearl-100 text-navy-950">ตรงเกณฑ์ ${fit}%</span>
+                ${p.criticalGaps > 0 ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800">Gap>=2: ${p.criticalGaps}</span>` : ''}
+              </div>
+            </button>
+          `;
+        }).join('');
+      },
+
+      selectLiveAssessee: async function(empId) {
+        this.state.selectedAssesseeId = empId;
+        this.renderDirectReports();
+        const panel = document.getElementById('live-assess-panel');
+        panel.classList.remove('hidden');
+        document.getElementById('live-assess-name').textContent = 'กำลังโหลดรายการทักษะ...';
+        document.getElementById('live-assess-tbody').innerHTML = '';
+
+        try {
+          const res = await this.callApi({ action: 'getAssesseeDetail', token: this.state.liveToken, assesseeId: empId });
+          this.state.currentAssessDetail = res.detail;
+          this.state.draftScores = {};
+          res.detail.skills.forEach(s => {
+            this.state.draftScores[s.skillId] = { score: s.actual || '', comment: s.comment || '' };
+          });
+          document.getElementById('live-assess-name').textContent = res.detail.employee.fullName;
+          document.getElementById('live-assess-id').textContent = res.detail.employee.employeeId;
+          document.getElementById('live-assess-dept').textContent = res.detail.employee.departmentSheet;
+          document.getElementById('live-assess-roles').textContent = `Current: ${res.detail.employee.currentRole}  |  Next Tier: ${res.detail.employee.nextTierRole || '-'}`;
+          this.renderLiveAssessTable();
+        } catch (err) {
+          this.showToast('โหลดข้อมูลไม่สำเร็จ: ' + err.message);
+        }
+      },
+
+      renderLiveAssessTable: function() {
+        const detail = this.state.currentAssessDetail;
+        if (!detail) return;
+
+        const filter = document.getElementById('live-skill-filter').value;
+        const query = (document.getElementById('live-skill-search').value || '').toLowerCase().trim();
+
+        let scoredCount = 0;
+        detail.skills.forEach(s => {
+          const d = this.state.draftScores[s.skillId];
+          if (d && Number(d.score) >= 1) scoredCount++;
+        });
+        document.getElementById('live-assess-progress-text').textContent = `ให้คะแนนแล้ว ${scoredCount} / ${detail.skills.length} ทักษะ`;
+
+        const rows = detail.skills.filter(s => {
+          const d = this.state.draftScores[s.skillId] || {};
+          if (filter === 'UNASSESSED' && Number(d.score) >= 1) return false;
+          if (filter === 'CORE' && (s.expectedCur || 0) < 2) return false;
+          if (query) {
+            const hay = `${s.skillId} ${s.category} ${s.domain} ${s.atomicSkill}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('live-assess-tbody').innerHTML = rows.map(s => {
+          const d = this.state.draftScores[s.skillId] || { score: '', comment: '' };
+          const sc = Number(d.score || 0);
+          const exp = s.expectedCur;
+          let gapBadge = '<span class="px-2 py-0.5 rounded bg-pearl-100 text-muted font-semibold">Pending</span>';
+          if (sc > 0 && exp !== null) {
+            const g = sc >= exp ? 0 : (exp - sc);
+            gapBadge = g === 0
+              ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">0 (Meets)</span>'
+              : (g >= 2 ? `<span class="px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold">-${g} (Critical)</span>` : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">-${g}</span>`);
+          }
+          const btns = [1, 2, 3, 4].map(n =>
+            `<button type="button" onclick="window.app.setLiveScore('${escapeHtml(s.skillId)}', ${n})" class="w-8 h-8 rounded-lg border font-bold transition ${sc === n ? 'bg-navy-950 text-white border-navy-950' : 'bg-white text-navy-950 border-border hover:bg-pearl-100'}">${n}</button>`
+          ).join('');
+          return `
+            <tr class="hover:bg-pearl-50/60">
+              <td class="p-3 font-mono font-bold text-navy-950">${escapeHtml(s.skillId)}</td>
+              <td class="p-3 text-[11px]"><div class="text-muted">${escapeHtml(s.category)}</div><div class="font-semibold text-navy-950">${escapeHtml(s.domain)}</div></td>
+              <td class="p-3 font-medium text-navy-950">${escapeHtml(s.atomicSkill)}</td>
+              <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-navy-100 text-navy-950 font-bold">${exp !== null ? exp : '-'}</span></td>
+              <td class="p-3"><div class="flex items-center justify-center space-x-1">${btns}</div></td>
+              <td class="p-3 text-center">${gapBadge}</td>
+              <td class="p-3"><input type="text" value="${escapeHtml(d.comment)}" onchange="window.app.setLiveComment('${escapeHtml(s.skillId)}', this.value)" placeholder="IDP / Note..." class="w-full p-1.5 rounded-lg border border-border bg-white text-xs"></td>
+            </tr>
+          `;
+        }).join('');
+      },
+
+      setLiveScore: function(skillId, val) {
+        if (!this.state.draftScores[skillId]) this.state.draftScores[skillId] = { score: '', comment: '' };
+        this.state.draftScores[skillId].score = val;
+        this.renderLiveAssessTable();
+      },
+
+      setLiveComment: function(skillId, val) {
+        if (!this.state.draftScores[skillId]) this.state.draftScores[skillId] = { score: '', comment: '' };
+        this.state.draftScores[skillId].comment = val;
+      },
+
+      saveLiveAssessment: async function(actionType) {
+        if (!this.state.currentAssessDetail) return;
+        const items = [];
+        Object.keys(this.state.draftScores).forEach(skillId => {
+          const d = this.state.draftScores[skillId];
+          const sc = Number(d.score || 0);
+          if (sc >= 1 && sc <= 4) {
+            items.push({ skillId, score: sc, comment: d.comment || '' });
+          }
+        });
+        if (!items.length) {
+          this.showToast('กรุณาให้คะแนนอย่างน้อย 1 ทักษะก่อนบันทึก');
+          return;
+        }
+
+        const btnDraft = document.getElementById('btn-save-draft');
+        const btnSub = document.getElementById('btn-submit-assess');
+        btnDraft.disabled = true;
+        btnSub.disabled = true;
+
+        try {
+          const cycle = document.getElementById('live-assess-cycle').value;
+          const res = await this.callApi({
+            action: 'saveAssessment',
+            token: this.state.liveToken,
+            assesseeId: this.state.selectedAssesseeId,
+            actionType,
+            cycle,
+            items
+          });
+          this.state.currentAssessDetail = res.detail;
+          if (res.directReports) this.state.directReports = res.directReports;
+          this.renderDirectReports();
+          this.renderLiveAssessTable();
+          this.showToast(`บันทึกผลการประเมินแล้ว (${res.loggedRows} รายการ)`);
+        } catch (err) {
+          this.showToast('บันทึกไม่สำเร็จ: ' + err.message);
+        } finally {
+          btnDraft.disabled = false;
+          btnSub.disabled = false;
+        }
+      },
+
+      renderLiveMyGap: function() {
+        const g = this.state.myGap;
+        const kpiBox = document.getElementById('live-mygap-kpis');
+        if (!g) {
+          kpiBox.innerHTML = `<div class="col-span-full p-6 panel-arch rounded-2xl text-xs text-muted">ยังไม่มีข้อมูลทักษะสำหรับฝ่ายของคุณ</div>`;
+          return;
+        }
+        const s = g.summary;
+        kpiBox.innerHTML = `
+          <div class="p-4 panel-arch rounded-2xl">
+            <div class="text-[11px] text-muted font-semibold">ความคืบหน้าการประเมิน</div>
+            <div class="text-2xl font-extrabold text-navy-950 mt-1">${Math.round(s.progressPct * 100)}%</div>
+            <div class="text-[11px] text-muted mt-0.5">${s.assessedCount} / ${s.totalSkills} ทักษะ</div>
+          </div>
+          <div class="p-4 panel-arch rounded-2xl">
+            <div class="text-[11px] text-muted font-semibold">ตรงเกณฑ์ปัจจุบัน (Role Fit)</div>
+            <div class="text-2xl font-extrabold text-emerald-700 mt-1">${Math.round(s.currentFitPct * 100)}%</div>
+            <div class="text-[11px] text-muted mt-0.5">${escapeHtml(g.employee.currentRole)}</div>
+          </div>
+          <div class="p-4 panel-arch rounded-2xl">
+            <div class="text-[11px] text-muted font-semibold">ความพร้อมสู่ Next Tier</div>
+            <div class="text-2xl font-extrabold text-navy-800 mt-1">${Math.round(s.nextTierPct * 100)}%</div>
+            <div class="text-[11px] text-muted mt-0.5">${escapeHtml(g.employee.nextTierRole || '-')}</div>
+          </div>
+          <div class="p-4 panel-arch rounded-2xl">
+            <div class="text-[11px] text-muted font-semibold">จำนวน Gap ที่ต้องพัฒนา</div>
+            <div class="text-2xl font-extrabold ${s.criticalGapCount > 0 ? 'text-red-700' : 'text-navy-950'} mt-1">${s.criticalGapCount} <span class="text-xs font-semibold text-muted">วิกฤต / ${s.moderateGapCount} ปานกลาง</span></div>
+            <div class="text-[11px] text-muted mt-0.5">ผู้ประเมิน: ${escapeHtml(g.employee.evaluatorName || '-')}</div>
+          </div>
+        `;
+
+        document.getElementById('live-mygap-cat-tbody').innerHTML = g.categories.map(c => `
+          <tr>
+            <td class="p-3 font-semibold text-navy-950">${escapeHtml(c.category)}</td>
+            <td class="p-3 text-center">${c.count}</td>
+            <td class="p-3 text-center">${c.avgExpected.toFixed(2)}</td>
+            <td class="p-3 text-center font-bold">${c.avgActual !== null ? c.avgActual.toFixed(2) : '-'}</td>
+            <td class="p-3 text-center">${c.avgNext.toFixed(2)}</td>
+            <td class="p-3 text-center">${c.gapCount > 0 ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">${c.gapCount}</span>` : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">0</span>'}</td>
+          </tr>
+        `).join('');
+
+        this.renderLiveMyGapSkills();
+      },
+
+      renderLiveMyGapSkills: function() {
+        const g = this.state.myGap;
+        if (!g) return;
+        const mode = document.getElementById('live-mygap-filter').value;
+        let list = [...g.skills];
+        if (mode === 'GAPS_ONLY') list = list.filter(x => x.gapCur !== null && x.gapCur > 0);
+        if (mode === 'NEXT_GAP') list = list.filter(x => x.gapNext !== null && x.gapNext > 0);
+        list.sort((a, b) => ((b.gapCur ?? -1) - (a.gapCur ?? -1)) || ((b.gapNext ?? -1) - (a.gapNext ?? -1)));
+
+        document.getElementById('live-mygap-tbody').innerHTML = list.map(x => {
+          const curBadge = x.gapCur === null
+            ? '<span class="px-2 py-0.5 rounded bg-pearl-100 text-muted">Pending</span>'
+            : (x.gapCur === 0 ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Meets</span>' : (x.gapCur >= 2 ? `<span class="px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold">Gap -${x.gapCur}</span>` : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Gap -${x.gapCur}</span>`));
+          const nextBadge = x.expectedNext === null ? '-' : (x.gapNext === 0 ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Ready (${x.expectedNext})</span>` : (x.gapNext === null ? x.expectedNext : `<span class="px-2 py-0.5 rounded bg-navy-100 text-navy-950 font-semibold">Target ${x.expectedNext} (-${x.gapNext})</span>`));
+          return `
+            <tr class="hover:bg-pearl-50/60">
+              <td class="p-3 font-mono font-bold text-navy-950">${escapeHtml(x.skillId)}</td>
+              <td class="p-3 text-[11px]"><div class="text-muted">${escapeHtml(x.category)}</div><div class="font-semibold text-navy-950">${escapeHtml(x.domain)}</div></td>
+              <td class="p-3 font-medium text-navy-950">${escapeHtml(x.atomicSkill)}</td>
+              <td class="p-3 text-center">${x.expectedCur ?? '-'}</td>
+              <td class="p-3 text-center font-bold">${x.actual ?? '-'}</td>
+              <td class="p-3 text-center">${curBadge}</td>
+              <td class="p-3 text-center">${nextBadge}</td>
+              <td class="p-3 text-[11px] text-muted">${escapeHtml(x.comment || '-')}</td>
+            </tr>
+          `;
+        }).join('');
+      },
+
+      submitChangePin: async function() {
+        const oldPin = (document.getElementById('pin-old').value || '').trim();
+        const newPin = (document.getElementById('pin-new').value || '').trim();
+        const confirmPin = (document.getElementById('pin-confirm').value || '').trim();
+        const errBox = document.getElementById('pin-error');
+        errBox.classList.add('hidden');
+
+        if (newPin.length < 4) {
+          errBox.textContent = 'รหัส PIN ใหม่ต้องมีอย่างน้อย 4 ตัว';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (newPin !== confirmPin) {
+          errBox.textContent = 'รหัส PIN ใหม่และยืนยัน PIN ไม่ตรงกัน';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const btn = document.getElementById('pin-submit-btn');
+        btn.disabled = true;
+        try {
+          await this.callApi({ action: 'changePin', token: this.state.liveToken, oldPin, newPin });
+          this.state.mustChangePin = false;
+          document.getElementById('must-change-pin-banner').classList.add('hidden');
+          this.closeModal('change-pin-modal');
+          this.showToast('เปลี่ยนรหัส PIN ส่วนตัวเรียบร้อยแล้ว');
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+    };
+
+    window.app = app;
+
+    // Dismiss modals on backdrop click
+    document.addEventListener('click', (e) => {
+      ['add-action-modal', 'login-modal', 'change-pin-modal', 'api-config-modal'].forEach(id => {
+        const m = document.getElementById(id);
+        if (m && e.target === m) m.style.display = 'none';
+      });
+    });
+
+    // Initialize on ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          app.init();
+        } catch (e) {
+          console.error("Initialization error:", e);
+        }
+      });
+    } else {
+      try {
+        app.init();
+      } catch (e) {
+        console.error("Initialization error:", e);
+      }
+    }
+  </script>
+
+</body>
+</html>

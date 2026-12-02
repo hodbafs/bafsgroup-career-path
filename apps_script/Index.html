@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>BAFS ASCEND — Competency & Gap Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-950: #071D59;
+      --blue-800: #123DA6;
+      --blue-650: #175CE5;
+      --cyan-500: #16B8E6;
+      --teal-500: #22A89A;
+      --canvas: #F8FAFD;
+      --surface: #FFFFFF;
+      --text: #17233B;
+      --muted: #52617B;
+      --border: #DFE6F0;
+      --green-bg: #D1FAE5;
+      --green-fg: #065F46;
+      --amber-bg: #FEF3C7;
+      --amber-fg: #92400E;
+      --red-bg: #FEE2E2;
+      --red-fg: #991B1B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas); color: var(--text); line-height: 1.55;
+    }
+    header {
+      background: var(--blue-950); color: #fff; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(7,29,89,0.15);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: var(--cyan-500); color: var(--blue-950); font-weight: 700;
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; letter-spacing: 0.5px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .brand p { margin: 0; font-size: 12px; opacity: 0.8; }
+    .user-pill {
+      display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.12);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px;
+    }
+    .container { max-width: 1240px; margin: 24px auto; padding: 0 20px 60px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 600; cursor: pointer;
+      font-family: inherit; font-size: 14px; transition: all 0.15s;
+    }
+    .tab-btn.active { background: var(--blue-800); color: #fff; border-color: var(--blue-800); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 700; color: var(--blue-950); margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .person-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer;
+      background: #fff; transition: border-color 0.15s, transform 0.15s;
+    }
+    .person-card:hover { border-color: var(--blue-650); transform: translateY(-2px); }
+    .person-card.selected { border: 2px solid var(--blue-800); background: #EFF6FF; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .b-blue { background: #DBEAFE; color: #1E40AF; }
+    .b-green { background: var(--green-bg); color: var(--green-fg); }
+    .b-amber { background: var(--amber-bg); color: var(--amber-fg); }
+    .b-red { background: var(--red-bg); color: var(--red-fg); }
+    .b-gray { background: #F1F5F9; color: #475569; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: #F1F5F9; color: var(--blue-950); font-weight: 700; position: sticky; top: 0; }
+    .score-group { display: flex; gap: 4px; }
+    .score-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .score-btn.active { background: var(--blue-800); color: #fff; border-color: var(--blue-800); }
+    .btn-primary {
+      background: var(--blue-800); color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-weight: 700; cursor: pointer; font-family: inherit; font-size: 14px;
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .input {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 13px; width: 100%;
+    }
+    .login-box { max-width: 440px; margin: 60px auto; }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--blue-950); color: #fff;
+      padding: 12px 20px; border-radius: 10px; font-weight: 600; display: none; z-index: 50;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .rubric-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; font-size: 12px; }
+    .rubric-item { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    @media (max-width: 768px) { .rubric-bar { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="brand-badge">BAFS ASCEND</span>
+    <div>
+      <h1>Competency &amp; Gap Assessment Portal</h1>
+      <p>ระบบประเมินทักษะและติดตาม Gap รายบุคคล (เชื่อมตรง Google Sheet Master)</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <select id="adminPreview" style="display:none;padding:6px 10px;border-radius:8px;border:none;font-family:inherit;font-size:12px;" onchange="onAdminPreviewChange()">
+      <option value="">-- HR Admin: ดูมุมมองของพนักงาน --</option>
+    </select>
+    <div id="userPill" class="user-pill" style="display:none;"></div>
+  </div>
+</header>
+
+<div class="container">
+  <div id="loadingBox" class="card" style="text-align:center;padding:40px;">กำลังโหลดข้อมูลจาก Google Sheet Master...</div>
+
+  <div id="loginBox" class="card login-box" style="display:none;">
+    <h2 style="margin-top:0;color:var(--blue-950);">เข้าสู่ระบบ BAFS ASCEND</h2>
+    <p id="loginMsg" style="color:var(--muted);font-size:14px;"></p>
+    <div id="manualLoginFields">
+      <label style="font-size:13px;font-weight:600;">Email (ตามทะเบียน 0_Master_Roster)</label>
+      <input id="loginEmail" class="input" type="email" placeholder="name@bafs.co.th" style="margin:6px 0 12px;">
+      <label style="font-size:13px;font-weight:600;">รหัสพนักงาน (Employee_ID)</label>
+      <input id="loginEmpId" class="input" type="text" placeholder="เช่น MKT-001" style="margin:6px 0 16px;">
+      <button class="btn-primary" style="width:100%;" onclick="submitManualLogin()">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+
+  <div id="appRoot" style="display:none;">
+    <div class="tabs">
+      <button id="tabEvalBtn" class="tab-btn" onclick="switchTab('eval')">ประเมินทักษะทีม (Evaluator)</button>
+      <button id="tabGapBtn" class="tab-btn" onclick="switchTab('gap')">ดูผล Gap ของฉัน (My Gap)</button>
+    </div>
+
+    <!-- EVALUATOR VIEW -->
+    <div id="evalView" style="display:none;">
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--blue-950);">รายชื่อพนักงานในสังกัดที่ต้องประเมิน</h3>
+        <div id="teamList" class="team-grid"></div>
+      </div>
+
+      <div id="assessPanel" class="card" style="display:none;">
+        <div class="filter-bar">
+          <div>
+            <h3 id="assessTitle" style="margin:0;color:var(--blue-950);"></h3>
+            <div id="assessSub" style="font-size:13px;color:var(--muted);"></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="skillFilter" class="input" style="width:auto;" onchange="renderAssessTable()">
+              <option value="ALL">แสดงทุกทักษะ</option>
+              <option value="UNASSESSED">เฉพาะทักษะที่ยังไม่ประเมิน</option>
+              <option value="CORE">เฉพาะ Core Priority (Expected >= 2)</option>
+            </select>
+            <button id="saveBtn" class="btn-primary" onclick="saveCurrentAssessment()">บันทึกคะแนนเข้า Google Sheet</button>
+          </div>
+        </div>
+
+        <div class="rubric-bar">
+          <div class="rubric-item"><strong>1 = Awareness</strong><br>เข้าใจและทำตามแนวทางได้</div>
+          <div class="rubric-item"><strong>2 = Practitioner</strong><br>ทำได้เองตามมาตรฐาน</div>
+          <div class="rubric-item"><strong>3 = Advanced</strong><br>วิเคราะห์ แก้ปัญหา ให้คำแนะนำ</div>
+          <div class="rubric-item"><strong>4 = Expert</strong><br>ออกแบบ พัฒนา ถ่ายทอด</div>
+        </div>
+
+        <div style="overflow-x:auto;max-height:600px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">ID</th>
+                <th style="width:180px;">หมวด / กลุ่มทักษะ</th>
+                <th>ทักษะย่อย (Atomic Skill)</th>
+                <th style="width:85px;text-align:center;">Expected</th>
+                <th style="width:160px;text-align:center;">คะแนนจริง (1-4)</th>
+                <th style="width:85px;text-align:center;">Gap</th>
+                <th style="width:200px;">หมายเหตุ / แนวทางพัฒนา</th>
+              </tr>
+            </thead>
+            <tbody id="assessTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSESSEE MY GAP VIEW -->
+    <div id="gapView" style="display:none;">
+      <div class="kpi-grid" id="myKpiGrid"></div>
+
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--blue-950);">สรุปคะแนนเฉลี่ยรายหมวดทักษะ (Category Summary)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>หมวดใหญ่ (Skill Category)</th>
+                <th style="text-align:center;">จำนวนทักษะ</th>
+                <th style="text-align:center;">เฉลี่ย Expected</th>
+                <th style="text-align:center;">เฉลี่ย Actual</th>
+                <th style="text-align:center;">เฉลี่ย Next Tier</th>
+                <th style="text-align:center;">จำนวนทักษะที่มี Gap</th>
+              </tr>
+            </thead>
+            <tbody id="catTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <h3 style="margin:0;color:var(--blue-950);">รายละเอียด Skill Gap และความพร้อม Next Tier ของฉัน</h3>
+          <select id="myGapFilter" class="input" style="width:auto;" onchange="renderMyGapSkills()">
+            <option value="GAPS_FIRST">เรียงตามความเร่งด่วน (Critical Gap ก่อน)</option>
+            <option value="GAPS_ONLY">แสดงเฉพาะทักษะที่มี Gap (&gt;0)</option>
+            <option value="NEXT_GAP">แสดงเฉพาะทักษะที่ยังไม่ถึงเกณฑ์ Next Tier</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">ID</th>
+                <th style="width:190px;">หมวด / กลุ่มทักษะ</th>
+                <th>ทักษะย่อย (Atomic Skill)</th>
+                <th style="text-align:center;">Expected</th>
+                <th style="text-align:center;">Actual</th>
+                <th style="text-align:center;">Gap ปัจจุบัน</th>
+                <th style="text-align:center;">Next Tier</th>
+                <th>ความเห็นผู้ประเมิน / IDP</th>
+              </tr>
+            </thead>
+            <tbody id="myGapTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  let STATE = {
+    boot: null,
+    verifyEmail: '',
+    verifyEmpId: '',
+    previewId: '',
+    activeTab: 'eval',
+    selectedAssesseeId: null,
+    currentForm: null,
+    draftScores: {},   // skillId -> { score, comment }
+    dirtyCount: 0
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
+
+  function loadBootstrap() {
+    document.getElementById('loadingBox').style.display = 'block';
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('appRoot').style.display = 'none';
+
+    google.script.run
+      .withSuccessHandler(onBootstrapSuccess)
+      .withFailureHandler(err => {
+        document.getElementById('loadingBox').textContent = 'เกิดข้อผิดพลาด: ' + err.message;
+      })
+      .getPortalBootstrap(STATE.verifyEmail, STATE.verifyEmpId, STATE.previewId);
+  }
+
+  function submitManualLogin() {
+    STATE.verifyEmail = document.getElementById('loginEmail').value.trim();
+    STATE.verifyEmpId = document.getElementById('loginEmpId').value.trim();
+    loadBootstrap();
+  }
+
+  function onAdminPreviewChange() {
+    STATE.previewId = document.getElementById('adminPreview').value;
+    STATE.selectedAssesseeId = null;
+    STATE.currentForm = null;
+    loadBootstrap();
+  }
+
+  function onBootstrapSuccess(res) {
+    document.getElementById('loadingBox').style.display = 'none';
+    STATE.boot = res;
+
+    if (!res.authenticated) {
+      document.getElementById('loginBox').style.display = 'block';
+      document.getElementById('loginMsg').textContent = res.message;
+      return;
+    }
+
+    document.getElementById('appRoot').style.display = 'block';
+    const u = res.actingUser;
+    const pill = document.getElementById('userPill');
+    pill.style.display = 'flex';
+    pill.textContent = `${u.fullName} (${u.employeeId}) • ${u.currentRole}`;
+
+    if (res.isHrAdmin) {
+      const sel = document.getElementById('adminPreview');
+      sel.style.display = 'block';
+      if (sel.options.length <= 1) {
+        res.allRoster.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.employeeId;
+          opt.textContent = `Preview: ${r.fullName} (${r.employeeId} - ${r.systemRole})`;
+          sel.appendChild(opt);
+        });
+      }
+      sel.value = STATE.previewId || '';
+    }
+
+    const hasReports = res.directReports && res.directReports.length > 0;
+    document.getElementById('tabEvalBtn').style.display = hasReports ? 'inline-block' : 'none';
+    switchTab(hasReports ? 'eval' : 'gap');
+  }
+
+  function switchTab(tab) {
+    STATE.activeTab = tab;
+    document.getElementById('tabEvalBtn').classList.toggle('active', tab === 'eval');
+    document.getElementById('tabGapBtn').classList.toggle('active', tab === 'gap');
+    document.getElementById('evalView').style.display = tab === 'eval' ? 'block' : 'none';
+    document.getElementById('gapView').style.display = tab === 'gap' ? 'block' : 'none';
+    if (tab === 'eval') renderTeamList();
+    if (tab === 'gap') renderMyGap();
+  }
+
+  function renderTeamList() {
+    const list = STATE.boot.directReports || [];
+    const el = document.getElementById('teamList');
+    if (!list.length) {
+      el.innerHTML = '<p style="color:var(--muted);">ไม่มีรายชื่อผู้ถูกประเมินในสังกัดของคุณ</p>';
+      return;
+    }
+    el.innerHTML = list.map(p => {
+      const pct = Math.round((p.progressPct || 0) * 100);
+      const fit = Math.round((p.currentFitPct || 0) * 100);
+      const sel = STATE.selectedAssesseeId === p.employeeId ? 'selected' : '';
+      return `
+        <div class="person-card ${sel}" onclick="selectAssessee('${p.employeeId}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="color:var(--blue-950);">${p.fullName}</strong>
+            <span class="badge b-blue">${p.employeeId}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${p.currentRole}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge ${pct === 100 ? 'b-green' : 'b-amber'}">ประเมินแล้ว ${pct}%</span>
+            <span class="badge b-gray">ตรงเกณฑ์ ${fit}%</span>
+            ${p.criticalGaps > 0 ? `<span class="badge b-red">Critical Gap: ${p.criticalGaps}</span>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function selectAssessee(empId) {
+    STATE.selectedAssesseeId = empId;
+    STATE.draftScores = {};
+    STATE.dirtyCount = 0;
+    renderTeamList();
+    document.getElementById('assessPanel').style.display = 'block';
+    document.getElementById('assessTitle').textContent = 'กำลังโหลดแบบประเมิน...';
+    document.getElementById('assessTbody').innerHTML = '';
+
+    google.script.run
+      .withSuccessHandler(detail => {
+        STATE.currentForm = detail;
+        detail.skills.forEach(s => {
+          STATE.draftScores[s.skillId] = { score: s.actual || '', comment: s.comment || '' };
+        });
+        document.getElementById('assessTitle').textContent = `${detail.employee.fullName} (${detail.employee.employeeId})`;
+        document.getElementById('assessSub').textContent =
+          `ตำแหน่งปัจจุบัน: ${detail.employee.currentRole} | Next Tier: ${detail.employee.nextTierRole || '-'} | ประเมินแล้ว ${detail.summary.assessedCount}/${detail.summary.totalSkills}`;
+        renderAssessTable();
+      })
+      .withFailureHandler(err => showToast('โหลดข้อมูลไม่สำเร็จ: ' + err.message))
+      .getAssesseeForm(empId, STATE.verifyEmail, STATE.verifyEmpId, STATE.previewId);
+  }
+
+  function renderAssessTable() {
+    const form = STATE.currentForm;
+    if (!form) return;
+    const mode = document.getElementById('skillFilter').value;
+    const rows = form.skills.filter(s => {
+      const d = STATE.draftScores[s.skillId] || {};
+      if (mode === 'UNASSESSED') return !d.score;
+      if (mode === 'CORE') return (s.expectedCur || 0) >= 2;
+      return true;
+    });
+
+    document.getElementById('assessTbody').innerHTML = rows.map(s => {
+      const d = STATE.draftScores[s.skillId] || { score: '', comment: '' };
+      const sc = Number(d.score || 0);
+      const exp = s.expectedCur;
+      let gapHtml = '<span class="badge b-gray">รอประเมิน</span>';
+      if (sc > 0 && exp !== null) {
+        const g = sc >= exp ? 0 : (exp - sc);
+        gapHtml = g === 0
+          ? '<span class="badge b-green">0 (ผ่าน)</span>'
+          : (g >= 2 ? `<span class="badge b-red">-${g} (วิกฤต)</span>` : `<span class="badge b-amber">-${g}</span>`);
+      }
+      const btns = [1, 2, 3, 4].map(n =>
+        `<button type="button" class="score-btn ${sc === n ? 'active' : ''}" onclick="setScore('${s.skillId}', ${n})">${n}</button>`
+      ).join('');
+      return `
+        <tr>
+          <td><strong>${s.skillId}</strong></td>
+          <td style="font-size:12px;color:var(--muted);"><div>${s.category}</div><div style="color:#0F172A;font-weight:600;">${s.domain}</div></td>
+          <td><strong>${s.atomicSkill}</strong></td>
+          <td style="text-align:center;"><span class="badge b-blue">${exp !== null ? exp : '-'}</span></td>
+          <td><div class="score-group">${btns}</div></td>
+          <td style="text-align:center;" id="gap_${s.skillId}">${gapHtml}</td>
+          <td><input class="input" value="${(d.comment || '').replace(/"/g,'&quot;')}" placeholder="ข้อเสนอแนะ / IDP..." onchange="setComment('${s.skillId}', this.value)"></td>
+        </tr>`;
+    }).join('');
+  }
+
+  function setScore(skillId, val) {
+    if (!STATE.draftScores[skillId]) STATE.draftScores[skillId] = { score: '', comment: '' };
+    STATE.draftScores[skillId].score = val;
+    STATE.dirtyCount++;
+    renderAssessTable();
+  }
+
+  function setComment(skillId, val) {
+    if (!STATE.draftScores[skillId]) STATE.draftScores[skillId] = { score: '', comment: '' };
+    STATE.draftScores[skillId].comment = val;
+  }
+
+  function saveCurrentAssessment() {
+    if (!STATE.currentForm) return;
+    const items = [];
+    Object.keys(STATE.draftScores).forEach(skillId => {
+      const sc = Number(STATE.draftScores[skillId].score || 0);
+      if (sc >= 1 && sc <= 4) {
+        items.push({ skillId, score: sc, comment: STATE.draftScores[skillId].comment || '' });
+      }
+    });
+    if (!items.length) {
+      showToast('กรุณาให้คะแนนอย่างน้อย 1 ทักษะก่อนบันทึก');
+      return;
+    }
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    btn.textContent = 'กำลังบันทึกเข้า Google Sheet...';
+
+    google.script.run
+      .withSuccessHandler(res => {
+        btn.disabled = false;
+        btn.textContent = 'บันทึกคะแนนเข้า Google Sheet';
+        showToast(`บันทึกสำเร็จ ${res.updatedCount} ทักษะ! คะแนนอัปเดตเข้าชีทฝ่ายแล้ว`);
+        STATE.currentForm = res.detail;
+        loadBootstrap();
+      })
+      .withFailureHandler(err => {
+        btn.disabled = false;
+        btn.textContent = 'บันทึกคะแนนเข้า Google Sheet';
+        showToast('บันทึกไม่สำเร็จ: ' + err.message);
+      })
+      .saveAssessmentScores(
+        { assesseeId: STATE.selectedAssesseeId, items },
+        STATE.verifyEmail, STATE.verifyEmpId, STATE.previewId
+      );
+  }
+
+  function renderMyGap() {
+    const g = STATE.boot.myGap;
+    if (!g) {
+      document.getElementById('myKpiGrid').innerHTML = '<div class="card">ยังไม่มีข้อมูลทักษะสำหรับฝ่ายของคุณ</div>';
+      return;
+    }
+    const s = g.summary;
+    document.getElementById('myKpiGrid').innerHTML = `
+      <div class="kpi"><div class="kpi-label">ความคืบหน้าการประเมิน</div><div class="kpi-val">${Math.round(s.progressPct*100)}%</div><div class="kpi-sub">${s.assessedCount} / ${s.totalSkills} ทักษะ</div></div>
+      <div class="kpi"><div class="kpi-label">ตรงเกณฑ์ปัจจุบัน (Role Fit)</div><div class="kpi-val" style="color:var(--green-fg);">${Math.round(s.currentFitPct*100)}%</div><div class="kpi-sub">${g.employee.currentRole}</div></div>
+      <div class="kpi"><div class="kpi-label">ความพร้อมสู่ Next Tier</div><div class="kpi-val" style="color:var(--blue-800);">${Math.round(s.nextTierPct*100)}%</div><div class="kpi-sub">เป้าหมาย: ${g.employee.nextTierRole || '-'}</div></div>
+      <div class="kpi"><div class="kpi-label">ทักษะที่ต้องพัฒนา (Gap)</div><div class="kpi-val" style="color:${s.criticalGapCount > 0 ? 'var(--red-fg)' : 'var(--text)'};">${s.criticalGapCount} <span style="font-size:14px;font-weight:500;">วิกฤต / ${s.moderateGapCount} ปานกลาง</span></div><div class="kpi-sub">ผู้ประเมิน: ${g.employee.evaluatorName || '-'}</div></div>
+    `;
+
+    document.getElementById('catTbody').innerHTML = g.categories.map(c => `
+      <tr>
+        <td><strong>${c.category}</strong></td>
+        <td style="text-align:center;">${c.count}</td>
+        <td style="text-align:center;">${c.avgExpected.toFixed(2)}</td>
+        <td style="text-align:center;">${c.avgActual !== null ? c.avgActual.toFixed(2) : '-'}</td>
+        <td style="text-align:center;">${c.avgNext.toFixed(2)}</td>
+        <td style="text-align:center;">${c.gapCount > 0 ? `<span class="badge b-amber">${c.gapCount} ทักษะ</span>` : '<span class="badge b-green">0</span>'}</td>
+      </tr>
+    `).join('');
+
+    renderMyGapSkills();
+  }
+
+  function renderMyGapSkills() {
+    const g = STATE.boot.myGap;
+    if (!g) return;
+    const mode = document.getElementById('myGapFilter').value;
+    let list = [...g.skills];
+
+    if (mode === 'GAPS_ONLY') {
+      list = list.filter(x => x.gapCur !== null && x.gapCur > 0);
+    } else if (mode === 'NEXT_GAP') {
+      list = list.filter(x => x.gapNext !== null && x.gapNext > 0);
+    }
+
+    list.sort((a, b) => ((b.gapCur ?? -1) - (a.gapCur ?? -1)) || ((b.gapNext ?? -1) - (a.gapNext ?? -1)));
+
+    document.getElementById('myGapTbody').innerHTML = list.map(x => {
+      const gapBadge = x.gapCur === null
+        ? '<span class="badge b-gray">รอประเมิน</span>'
+        : (x.gapCur === 0 ? '<span class="badge b-green">ผ่านเกณฑ์</span>' : (x.gapCur >= 2 ? `<span class="badge b-red">ขาด ${x.gapCur} ระดับ</span>` : `<span class="badge b-amber">ขาด ${x.gapCur} ระดับ</span>`));
+      const nextBadge = x.expectedNext === null ? '-' : (x.gapNext === 0 ? `<span class="badge b-green">ถึง ${x.expectedNext}</span>` : (x.gapNext === null ? x.expectedNext : `<span class="badge b-blue">เป้า ${x.expectedNext} (ขาด ${x.gapNext})</span>`));
+      return `
+        <tr>
+          <td><strong>${x.skillId}</strong></td>
+          <td style="font-size:12px;color:var(--muted);"><div>${x.category}</div><div style="color:#0F172A;font-weight:600;">${x.domain}</div></td>
+          <td><strong>${x.atomicSkill}</strong></td>
+          <td style="text-align:center;">${x.expectedCur ?? '-'}</td>
+          <td style="text-align:center;"><strong>${x.actual ?? '-'}</strong></td>
+          <td style="text-align:center;">${gapBadge}</td>
+          <td style="text-align:center;">${nextBadge}</td>
+          <td style="font-size:12px;color:var(--muted);">${x.comment || '-'}</td>
+        </tr>`;
+    }).join('');
+  }
+
+  loadBootstrap();
+</script>
+</body>
+</html>
