@@ -423,31 +423,31 @@
 
     <!-- TOP HEADER -->
     <header class="sticky top-0 z-40 bg-navy-950 text-white border-b border-navy-800 shadow-md">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[64px] py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
 
         <!-- Brand Logo & Return to Hero -->
-        <button type="button" onclick="window.app.returnToHero()" class="flex items-center space-x-3 text-left group rounded-xl py-1 pr-2 transition hover:bg-white/5" title="กลับสู่หน้าแนะนำ BAFS ASCEND">
-          <div class="bg-white px-2.5 py-1 rounded-lg shadow-sm flex items-center justify-center flex-shrink-0">
-            <img src="BAFS_GROUP_logo.png" alt="BAFS Group" class="h-8 w-auto object-contain" />
+        <button type="button" onclick="window.app.returnToHero()" class="flex items-center space-x-2.5 sm:space-x-3 text-left group rounded-xl py-1 pr-2 transition hover:bg-white/5 min-w-0" title="กลับสู่หน้าแนะนำ BAFS ASCEND">
+          <div class="bg-white px-2 sm:px-2.5 py-1 rounded-lg shadow-sm flex items-center justify-center flex-shrink-0">
+            <img src="BAFS_GROUP_logo.png" alt="BAFS Group" class="h-7 sm:h-8 w-auto object-contain" />
           </div>
-          <div>
-            <div class="flex items-center space-x-2">
-              <span class="font-display font-black tracking-tight text-lg text-white group-hover:text-champagne-400 transition">BAFS ASCEND</span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-navy-800 text-champagne-400 font-semibold border border-navy-700">Career Hub</span>
+          <div class="min-w-0">
+            <div class="flex items-center space-x-2 flex-wrap">
+              <span class="font-display font-black tracking-tight text-base sm:text-lg text-white group-hover:text-champagne-400 transition whitespace-nowrap">BAFS ASCEND</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-navy-800 text-champagne-400 font-semibold border border-navy-700 whitespace-nowrap">Career Hub</span>
             </div>
             <p class="text-[11px] text-slate-300 hidden sm:block">เห็นเส้นทาง รู้ทักษะ ก้าวสู่โอกาสใหม่</p>
           </div>
         </button>
 
         <!-- Right Controls (Clean: No Demo Switcher, No Gear Clutter) -->
-        <div class="flex items-center space-x-2 flex-wrap justify-end">
+        <div class="flex items-center space-x-2 flex-wrap justify-end ml-auto">
           <!-- Live Auth Status (Shown when logged in) -->
-          <div id="live-user-bar" class="hidden flex items-center space-x-2 flex-wrap justify-end">
-            <span id="live-user-pill" class="px-3 py-1.5 rounded-lg bg-navy-800 border border-navy-700 text-xs font-semibold text-white"></span>
-            <button onclick="window.app.openChangePinModal()" class="px-2.5 py-1.5 rounded-lg bg-navy-900 border border-navy-700 text-slate-200 hover:text-white text-xs font-medium transition" title="เปลี่ยนรหัส PIN">
+          <div id="live-user-bar" class="hidden flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+            <span id="live-user-pill" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-navy-800 border border-navy-700 text-[11px] sm:text-xs font-semibold text-white max-w-[180px] sm:max-w-none truncate"></span>
+            <button onclick="window.app.openChangePinModal()" class="px-2.5 py-1.5 rounded-lg bg-navy-900 border border-navy-700 text-slate-200 hover:text-white text-[11px] sm:text-xs font-medium transition whitespace-nowrap" title="เปลี่ยนรหัส PIN">
               เปลี่ยน PIN
             </button>
-            <button onclick="window.app.logoutLive()" class="px-2.5 py-1.5 rounded-lg bg-red-900/70 border border-red-700/60 text-red-100 hover:bg-red-800 text-xs font-semibold transition">
+            <button onclick="window.app.logoutLive()" class="px-2.5 py-1.5 rounded-lg bg-red-900/70 border border-red-700/60 text-red-100 hover:bg-red-800 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap">
               ออกจากระบบ
             </button>
           </div>
@@ -931,13 +931,15 @@
   </div>
 
   <!-- MODAL: LIVE LOGIN (GLASSMORPHISM BAFS ASCEND CI) -->
-  <div id="login-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+  <div id="login-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" class="fixed inset-0 z-50 overflow-y-auto">
     <!-- Full-Bleed Atmospheric Backdrop (Click-through so backdrop click closes modal) -->
     <img src="Hero Pic Background.png" alt="" aria-hidden="true" class="fixed inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
     <div class="login-glass-scrim fixed inset-0 pointer-events-none" aria-hidden="true"></div>
 
+    <!-- Safe Scroll Centering Wrapper (Prevents Top/Bottom Clipping on Short Screens) -->
+    <div data-modal-backdrop="login-modal" class="relative z-10 min-h-full w-full flex justify-center p-4 sm:p-6">
     <!-- Frosted Glass Login Card -->
-    <div class="login-glass-card relative z-10 w-full max-w-[420px] rounded-2xl p-6 sm:p-8 text-white my-auto">
+    <div class="login-glass-card relative w-full max-w-[420px] rounded-2xl p-5 sm:p-8 text-white my-auto">
       <!-- Top Champagne Specular Accent Line -->
       <div class="absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-champagne-400/80 to-transparent pointer-events-none" aria-hidden="true"></div>
 
@@ -1043,38 +1045,26 @@
         </button>
       </form>
 
-      <!-- HROD Help & Secondary Controls -->
-      <div class="mt-5 pt-4 border-t border-white/15 space-y-3 text-center">
-        <p class="text-xs text-slate-200/85">
-          ยังไม่มีบัญชีหรือลืมรหัส PIN?
-          <button type="button" onclick="window.app.toggleHrodHelp()" class="font-bold text-champagne-400 hover:text-champagne-100 underline underline-offset-2 ml-1 transition">
-            ติดต่อทีม HROD
-          </button>
-        </p>
-
-        <div id="login-hrod-help" class="hidden p-2.5 rounded-xl bg-white/[0.08] border border-white/15 text-[11px] text-slate-200 leading-relaxed text-left">
-          บัญชีและรหัส PIN เริ่มต้นอ้างอิงจากทะเบียน <span class="font-semibold text-white">0_Master_Roster</span> หากยังไม่ได้รับสิทธิ์หรือต้องการรีเซ็ต PIN กรุณาติดต่อฝ่ายพัฒนาทรัพยากรบุคคลและองค์กร (HROD)
-        </div>
-
-        <div class="flex items-center justify-between gap-2 text-[11px] pt-1">
-          <button type="button" onclick="window.app.openApiConfigModal()" class="text-slate-300/85 hover:text-champagne-400 underline underline-offset-2 transition">
-            ตั้งค่า URL หลังบ้าน
-          </button>
-          <button type="button" onclick="window.app.closeModal('login-modal')" class="text-slate-300/85 hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition">
+      <!-- Secondary Control & Attribution -->
+      <div class="mt-5 pt-4 border-t border-white/15 space-y-2.5 text-center">
+        <div>
+          <button type="button" onclick="window.app.closeModal('login-modal')" class="text-xs text-slate-200/85 hover:text-white px-3 py-1.5 rounded-lg hover:bg-white/10 transition">
             ยกเลิก · สำรวจต่อแบบผู้เยี่ยมชม
           </button>
         </div>
 
-        <div class="pt-1 text-[10px] font-display tracking-[0.14em] text-slate-300/60 uppercase">
+        <div class="text-[10px] font-display tracking-[0.14em] text-slate-300/60 uppercase">
           BAFS GROUP • HROD • BAFS ASCEND
         </div>
       </div>
     </div>
+    </div>
   </div>
 
   <!-- MODAL: CHANGE PIN (GLASSMORPHISM DEEP NAVY) -->
-  <div id="change-pin-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="change-pin-modal-title" class="fixed inset-0 z-50 login-glass-scrim flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-    <div class="login-glass-card relative z-10 rounded-2xl max-w-[420px] w-full p-6 sm:p-7 text-white my-auto overflow-hidden">
+  <div id="change-pin-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="change-pin-modal-title" class="fixed inset-0 z-50 login-glass-scrim overflow-y-auto">
+    <div data-modal-backdrop="change-pin-modal" class="relative z-10 min-h-full w-full flex justify-center p-4 sm:p-6">
+    <div class="login-glass-card relative rounded-2xl max-w-[420px] w-full p-5 sm:p-7 text-white overflow-hidden my-auto">
       <div class="absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-champagne-400/80 to-transparent pointer-events-none" aria-hidden="true"></div>
 
       <div class="flex items-start justify-between gap-3 mb-5">
@@ -1136,6 +1126,7 @@
         </div>
       </form>
     </div>
+    </div>
   </div>
 
   <!-- MODAL: APPS SCRIPT URL CONFIG (ADMIN) -->
@@ -1168,7 +1159,20 @@
   <!-- APPLICATION CONTROLLER SCRIPT                                             -->
   <!-- ========================================================================= -->
   <script>
-    const DEFAULT_APPS_SCRIPT_API_URL = '';
+    const DEFAULT_APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbyWFnp08f2S7XtKghZbeRSUnejVmik4-ZY6jlZCvCIZxZC9jEKijSWim_D-aaTFOaE/exec';
+
+    function resolveInitialApiUrl() {
+      try {
+        const prevDefault = localStorage.getItem('BAFS_API_DEFAULT_REF') || '';
+        if (DEFAULT_APPS_SCRIPT_API_URL && prevDefault !== DEFAULT_APPS_SCRIPT_API_URL) {
+          localStorage.removeItem('BAFS_API_URL');
+          localStorage.setItem('BAFS_API_DEFAULT_REF', DEFAULT_APPS_SCRIPT_API_URL);
+        }
+        return localStorage.getItem('BAFS_API_URL') || DEFAULT_APPS_SCRIPT_API_URL;
+      } catch (e) {
+        return DEFAULT_APPS_SCRIPT_API_URL;
+      }
+    }
 
     function safeCreateIcons() {
       if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
@@ -1217,7 +1221,7 @@
         selectedSubFamilyId: 'corp-communications',
         selectedTier: 'foreman',
         activeCategoryFilter: 'all',
-        apiUrl: localStorage.getItem('BAFS_API_URL') || DEFAULT_APPS_SCRIPT_API_URL,
+        apiUrl: resolveInitialApiUrl(),
         liveToken: sessionStorage.getItem('BAFS_LIVE_TOKEN') || '',
         liveUser: null,
         directReports: [],
@@ -1834,9 +1838,6 @@
         const warn = document.getElementById('login-api-warning');
         if (warn) warn.classList.toggle('hidden', !!this.state.apiUrl);
 
-        const helpBox = document.getElementById('login-hrod-help');
-        if (helpBox) helpBox.classList.add('hidden');
-
         const idInput = document.getElementById('login-identifier');
         const pinInput = document.getElementById('login-pin');
         const rememberBox = document.getElementById('login-remember');
@@ -1885,11 +1886,6 @@
         this.togglePinField('login-pin', document.getElementById('toggle-pin-btn'), 'แสดงรหัส PIN', 'ซ่อนรหัส PIN');
       },
 
-      toggleHrodHelp: function() {
-        const helpBox = document.getElementById('login-hrod-help');
-        if (helpBox) helpBox.classList.toggle('hidden');
-      },
-
       openApiConfigModal: function() {
         document.getElementById('api-url-input').value = this.state.apiUrl || '';
         document.getElementById('api-config-modal').style.display = 'flex';
@@ -1928,9 +1924,15 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
-        if (!data.ok) {
-          throw new Error(data.error || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์');
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error('ไม่สามารถเชื่อมต่อระบบหลังบ้านได้ กรุณาตรวจสอบ Web App URL และสิทธิ์การเข้าถึง (Anyone)');
+        }
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์');
         }
         return data;
       },
@@ -1964,7 +1966,7 @@
 
         errBox.classList.add('hidden');
         if (!this.state.apiUrl) {
-          errBox.textContent = 'กรุณากด "ตั้งค่า URL หลังบ้าน" เพื่อระบุปลายทางก่อนเข้าสู่ระบบ';
+          errBox.textContent = 'ยังไม่ได้ตั้งค่าปลายทางระบบหลังบ้าน กรุณาติดต่อผู้ดูแลระบบ';
           errBox.classList.remove('hidden');
           return;
         }
@@ -2011,6 +2013,7 @@
       },
 
       applyLiveSession: function(data) {
+        this.closeModal('login-modal');
         this.state.hasEnteredWorkspace = true;
         this.state.liveToken = data.token;
         this.state.liveUser = data.user;
@@ -2293,37 +2296,39 @@
           kpiBox.innerHTML = `<div class="col-span-full p-6 panel-arch rounded-2xl text-xs text-muted">ยังไม่มีข้อมูลทักษะสำหรับฝ่ายของคุณ</div>`;
           return;
         }
-        const s = g.summary;
+        const s = g.summary || { progressPct: 0, currentFitPct: 0, nextTierPct: 0, criticalGapCount: 0, moderateGapCount: 0, assessedCount: 0, totalSkills: 0 };
+        const emp = g.employee || {};
         kpiBox.innerHTML = `
           <div class="p-4 panel-arch rounded-2xl">
             <div class="text-[11px] text-muted font-semibold">ความคืบหน้าการประเมิน</div>
-            <div class="text-2xl font-extrabold text-navy-950 mt-1">${Math.round(s.progressPct * 100)}%</div>
-            <div class="text-[11px] text-muted mt-0.5">${s.assessedCount} / ${s.totalSkills} ทักษะ</div>
+            <div class="text-2xl font-extrabold text-navy-950 mt-1">${Math.round((s.progressPct || 0) * 100)}%</div>
+            <div class="text-[11px] text-muted mt-0.5">${s.assessedCount || 0} / ${s.totalSkills || 0} ทักษะ</div>
           </div>
           <div class="p-4 panel-arch rounded-2xl">
             <div class="text-[11px] text-muted font-semibold">ตรงเกณฑ์ปัจจุบัน (Role Fit)</div>
-            <div class="text-2xl font-extrabold text-emerald-700 mt-1">${Math.round(s.currentFitPct * 100)}%</div>
-            <div class="text-[11px] text-muted mt-0.5">${escapeHtml(g.employee.currentRole)}</div>
+            <div class="text-2xl font-extrabold text-emerald-700 mt-1">${Math.round((s.currentFitPct || 0) * 100)}%</div>
+            <div class="text-[11px] text-muted mt-0.5">${escapeHtml(emp.currentRole || '-')}</div>
           </div>
           <div class="p-4 panel-arch rounded-2xl">
             <div class="text-[11px] text-muted font-semibold">ความพร้อมสู่ Next Tier</div>
-            <div class="text-2xl font-extrabold text-navy-800 mt-1">${Math.round(s.nextTierPct * 100)}%</div>
-            <div class="text-[11px] text-muted mt-0.5">${escapeHtml(g.employee.nextTierRole || '-')}</div>
+            <div class="text-2xl font-extrabold text-navy-800 mt-1">${Math.round((s.nextTierPct || 0) * 100)}%</div>
+            <div class="text-[11px] text-muted mt-0.5">${escapeHtml(emp.nextTierRole || '-')}</div>
           </div>
           <div class="p-4 panel-arch rounded-2xl">
             <div class="text-[11px] text-muted font-semibold">จำนวน Gap ที่ต้องพัฒนา</div>
-            <div class="text-2xl font-extrabold ${s.criticalGapCount > 0 ? 'text-red-700' : 'text-navy-950'} mt-1">${s.criticalGapCount} <span class="text-xs font-semibold text-muted">วิกฤต / ${s.moderateGapCount} ปานกลาง</span></div>
-            <div class="text-[11px] text-muted mt-0.5">ผู้ประเมิน: ${escapeHtml(g.employee.evaluatorName || '-')}</div>
+            <div class="text-2xl font-extrabold ${(s.criticalGapCount || 0) > 0 ? 'text-red-700' : 'text-navy-950'} mt-1">${s.criticalGapCount || 0} <span class="text-xs font-semibold text-muted">วิกฤต / ${s.moderateGapCount || 0} ปานกลาง</span></div>
+            <div class="text-[11px] text-muted mt-0.5">ผู้ประเมิน: ${escapeHtml(emp.evaluatorName || '-')}</div>
           </div>
         `;
 
-        document.getElementById('live-mygap-cat-tbody').innerHTML = g.categories.map(c => `
+        const categories = Array.isArray(g.categories) ? g.categories : [];
+        document.getElementById('live-mygap-cat-tbody').innerHTML = categories.map(c => `
           <tr>
             <td class="p-3 font-semibold text-navy-950">${escapeHtml(c.category)}</td>
-            <td class="p-3 text-center">${c.count}</td>
-            <td class="p-3 text-center">${c.avgExpected.toFixed(2)}</td>
-            <td class="p-3 text-center font-bold">${c.avgActual !== null ? c.avgActual.toFixed(2) : '-'}</td>
-            <td class="p-3 text-center">${c.avgNext.toFixed(2)}</td>
+            <td class="p-3 text-center">${c.count || 0}</td>
+            <td class="p-3 text-center">${c.avgExpected !== null && c.avgExpected !== undefined ? Number(c.avgExpected).toFixed(2) : '-'}</td>
+            <td class="p-3 text-center font-bold">${c.avgActual !== null && c.avgActual !== undefined ? Number(c.avgActual).toFixed(2) : '-'}</td>
+            <td class="p-3 text-center">${c.avgNext !== null && c.avgNext !== undefined ? Number(c.avgNext).toFixed(2) : '-'}</td>
             <td class="p-3 text-center">${c.gapCount > 0 ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">${c.gapCount}</span>` : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">0</span>'}</td>
           </tr>
         `).join('');
@@ -2335,7 +2340,7 @@
         const g = this.state.myGap;
         if (!g) return;
         const mode = document.getElementById('live-mygap-filter').value;
-        let list = [...g.skills];
+        let list = Array.isArray(g.skills) ? [...g.skills] : [];
         if (mode === 'GAPS_ONLY') list = list.filter(x => x.gapCur !== null && x.gapCur > 0);
         if (mode === 'NEXT_GAP') list = list.filter(x => x.gapNext !== null && x.gapNext > 0);
         list.sort((a, b) => ((b.gapCur ?? -1) - (a.gapCur ?? -1)) || ((b.gapNext ?? -1) - (a.gapNext ?? -1)));
@@ -2367,6 +2372,11 @@
         const errBox = document.getElementById('pin-error');
         errBox.classList.add('hidden');
 
+        if (!oldPin) {
+          errBox.textContent = 'กรุณากรอกรหัส PIN เดิม';
+          errBox.classList.remove('hidden');
+          return;
+        }
         if (newPin.length < 4) {
           errBox.textContent = 'รหัส PIN ใหม่ต้องมีอย่างน้อย 4 ตัว';
           errBox.classList.remove('hidden');
@@ -2404,7 +2414,11 @@
     document.addEventListener('click', (e) => {
       ['add-action-modal', 'login-modal', 'change-pin-modal', 'api-config-modal'].forEach(id => {
         const m = document.getElementById(id);
-        if (m && e.target === m) m.style.display = 'none';
+        if (!m) return;
+        const innerBackdrop = m.querySelector(`[data-modal-backdrop="${id}"]`);
+        if (e.target === m || (innerBackdrop && e.target === innerBackdrop)) {
+          m.style.display = 'none';
+        }
       });
     });
 
